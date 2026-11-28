@@ -10,6 +10,17 @@ enum Easing {
     EASE_INOUT
 };
 
+
+enum SCENE_MODE{
+    AMBIENT_SCENE,
+    PROTAGONIST_ARRIVE_SCENE,
+    EXTRACTION_SCENE,
+    CHANGE_CRYSTAL,
+    ENEMY_APPEAR_SCENE,
+    ESCAPE_SCENE,
+    END_SCENE
+}; 
+
 struct Keyframe {
     glm::vec3 position;
     glm::vec3 rotation;
@@ -33,3 +44,5 @@ Transform updateMainAsteroid(float currentTime);
 Transform updateScope(float currentTime);
 Transform updateCamera(float currentTime);
 Transform updateCameraTarget(float currentTime);
+
+int updateSceneMode(float currentTime);

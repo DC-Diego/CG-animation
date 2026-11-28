@@ -347,6 +347,7 @@ int main()
     GLint cameraTRotationLoc = glGetUniformLocation(Imageprogram.ID, "cameraT_rotation");
     GLint cameraTScaleLoc = glGetUniformLocation(Imageprogram.ID, "cameraT_scale");
 
+    GLint SceneModeLoc = glGetUniformLocation(Imageprogram.ID, "SCENE_MODE");
 
 
 
@@ -539,6 +540,7 @@ int main()
             glUniformMatrix4fv( cameraTRotationLoc,1,GL_FALSE,glm::value_ptr(cameraT.rotation) );
             glUniform1f( cameraTScaleLoc, cameraT.scale);
 
+            glUniform1i(SceneModeLoc, updateSceneMode(currentTime));
 
             glDrawElements(
                 GL_TRIANGLES,

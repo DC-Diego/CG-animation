@@ -41,7 +41,7 @@ uniform mat4 cameraT_rotation;
 uniform float cameraT_scale;
 
 
-
+uniform int SCENE_MODE;
 
 
 
@@ -60,7 +60,7 @@ uniform float cameraT_scale;
 #define ESCAPE_SCENE 5
 #define END_SCENE 6
 
-int SCENE_MODE = AMBIENT_SCENE;
+// int SCENE_MODE = AMBIENT_SCENE;
 
 vec3 SUN_POSITION = vec3(1, 0, 4);
 
@@ -614,6 +614,13 @@ Surface crystal(vec3 p, vec3 crystalPosition, vec3 color, float s, mat4 t)
 
 Surface crystalRock(vec3 p, vec3 position, vec3 color, float s, mat4 t)
 {
+    Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, position, 1.8*s), vec3(0,0,1),1,1,1 );
+    if(CRYSTAL_BOUNDING_SPHERE.d > EPSILON ){
+        return CRYSTAL_BOUNDING_SPHERE;
+    }
+
+
+
     position += vec3(0, 0.55, 0)*s;
 
     p = (p-position)/s;
@@ -1123,7 +1130,7 @@ Surface getDist(vec3 p)
     Surface d = Surface(MAX_DIST+1, vec3(0,0,0), 0,0,0);
     
     
-    if(SCENE_MODE*0 >= AMBIENT_SCENE+10){
+    if(SCENE_MODE >= AMBIENT_SCENE){
         //AMBIENT
         vec3 ringColors[5] = vec3[](
             vec3(0.32, 0.52, 0.72), // Ocean blue
@@ -1165,10 +1172,13 @@ Surface getDist(vec3 p)
         Surface innerRing = Surface(cylinderVerticalDist(pl,vec2(4,0.3)*planetScale),ringColor, 0.15,0.7, 0.15);
         Surface rings = subtractionS(outerRing, innerRing);
 
-        Surface mainAst = MainAsteroid(p, mainAsteroid_position, mainAsteroid_scale, mainAsteroid_rotation);
+
+        vec3 ast = vec3(25,0,60);
+        Surface mainAst = MainAsteroid(p, mainAsteroid_position*0 +ast, mainAsteroid_scale, mainAsteroid_rotation);
 
         if(SCENE_MODE <= CHANGE_CRYSTAL){
-            Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
+
+            Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position*0+ast+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
             mainAst = unionS(AST_CRYSTAL, mainAst);
         }
 
@@ -1181,19 +1191,19 @@ Surface getDist(vec3 p)
     }
    
 
-    if(SCENE_MODE >= EXTRACTION_SCENE){
-        Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, crystal_position, 1.8*crystal_scale), vec3(0,0,1),1,1,1 );
-        if(CRYSTAL_BOUNDING_SPHERE.d <= EPSILON ){
-            Surface c1 = crystalRock(p , crystal_position, vec3(0.16,0.48,0.84) ,crystal_scale, crystal_rotation);
-            d = unionS(d, c1);
-        }else{
-            d = unionS(d, CRYSTAL_BOUNDING_SPHERE);
-        }
-    }  
+    // if(SCENE_MODE >= EXTRACTION_SCENE){
+    //     Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, crystal_position, 1.8*crystal_scale), vec3(0,0,1),1,1,1 );
+    //     if(CRYSTAL_BOUNDING_SPHERE.d <= EPSILON ){
+    //         Surface c1 = crystalRock(p , crystal_position, vec3(0.16,0.48,0.84) ,crystal_scale, crystal_rotation);
+    //         d = unionS(d, c1);
+    //     }else{
+    //         d = unionS(d, CRYSTAL_BOUNDING_SPHERE);
+    //     }
+    // }  
 
 
     
-    if(SCENE_MODE >= PROTAGONIST_ARRIVE_SCENE*0){
+    if(SCENE_MODE >= PROTAGONIST_ARRIVE_SCENE){
         Surface SPACESHIP_BOUNDING_SPHERE = Surface( sphereDist(p, spaceship_position, 10*spaceship_scale), vec3(0,0,1),1,1,1 );
         if(SPACESHIP_BOUNDING_SPHERE.d <= EPSILON){
 
@@ -1361,7 +1371,10 @@ void main()
 
     vec3 CAMERA = camera_position;
     vec3 Target = cameraT_position;
-
+    
+    float zoom = cameraT_scale;
+    vec3 Forward = normalize(Target - CAMERA);
+    CAMERA += Forward * zoom;
 
     vec3 rd = normalize(vec3(p,1.2));
 
@@ -1397,6 +1410,6 @@ void main()
 
     //C = vec4( planetTexture(vec2(p.x+0.5,p.y+0.5)) , 1.0 );
 
-     C = vec4( col, 1.0 );
+     C = vec4( col*camera_scale, 1.0 );
 }
 

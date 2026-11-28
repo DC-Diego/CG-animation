@@ -453,13 +453,21 @@ const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
 // camera rotation actually is useless, rotation will be computed by inverse(FORWARD)
 const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
     {
+        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
+        0, LINEAR, true
+    },
+    {
+        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
+        1.5, LINEAR, true
+    },
+    {
         glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
-        0, LINEAR, false
+        3, LINEAR, true
     }
 };
 const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
     {
-        glm::vec3(0,0,6), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        glm::vec3(0,0,6), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
         0, LINEAR, false
     }
 };
@@ -529,4 +537,12 @@ Transform updateCameraTarget(float currentTime){
         false
     );
 
+}
+
+int updateSceneMode(float currentTime){
+    if(currentTime < 5.0) return AMBIENT_SCENE;
+     return PROTAGONIST_ARRIVE_SCENE;
+    
+    
+    // return END_SCENE;
 }
