@@ -134,7 +134,7 @@ mat4 rotZ (in float angle)
     vec3 spaceship_color = vec3(0.3,0.5,1);
 
 // SCOPE PROPS:
-    mat4 scopeRotation = rotY(0);
+  //  mat4 scopeRotation = rotY(0);
 
 // ENEMY PROPS:
     // vec3 enemy_position = vec3(-4,0,5);
@@ -938,6 +938,8 @@ Surface miningClaw(vec3 p, vec3 position, float s, mat4 t, mat4 angle1, mat4 ang
 }
 
 Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
+    position = position + scope_position;
+
     p = opTransf(p-position, inverse(t))  / s+position;
     Surface hull = Surface(
         boxDist(p-position, vec3(1.5,1.5,3)),
@@ -1173,12 +1175,12 @@ Surface getDist(vec3 p)
         Surface rings = subtractionS(outerRing, innerRing);
 
 
-        vec3 ast = vec3(25,0,60);
-        Surface mainAst = MainAsteroid(p, mainAsteroid_position*0 +ast, mainAsteroid_scale, mainAsteroid_rotation);
+        // vec3 ast = vec3(25,0,60);
+        Surface mainAst = MainAsteroid(p, mainAsteroid_position, mainAsteroid_scale, mainAsteroid_rotation);
 
         if(SCENE_MODE <= CHANGE_CRYSTAL){
 
-            Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position*0+ast+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
+            Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
             mainAst = unionS(AST_CRYSTAL, mainAst);
         }
 
@@ -1209,7 +1211,7 @@ Surface getDist(vec3 p)
 
             //spaceship_rotation = findRotation(planetPosition-spaceship_position, true);
 
-           Surface spaceship = Spaceship(p, spaceship_position, spaceship_rotation , scopeRotation, spaceship_scale);
+           Surface spaceship = Spaceship(p, spaceship_position, spaceship_rotation , scope_rotation, spaceship_scale);
 
 
             d = unionS(d, spaceship);

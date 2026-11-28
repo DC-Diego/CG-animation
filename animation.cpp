@@ -328,57 +328,40 @@ static const std::vector<Keyframe> SP_KEYFRAMES = {
 
     // Position, Rotation, Scale, Forward, Control, Time, Easing, Linear
 
-    {  glm::vec3(0, 0, 0),
+    {   glm::vec3(0, 0, -10),
         glm::vec3(0, 0, 0),
         SPACESHIP_BASE_SCALE,
         glm::vec3(0),
-        glm::vec3(5, 5, 5),
-        2.0f,
+        glm::vec3(10, 1, 20),
+        7.0f,
         EASE_IN,
         false
-    },
-
-    {
-        glm::vec3(0, 0, 10),
-        glm::vec3(0, 0, 5),
+    }, 
+    {   glm::vec3(15, 3, 35),
+        glm::vec3(0, 0, 0),
         SPACESHIP_BASE_SCALE,
-        glm::vec3(0),
-        glm::vec3(-2.5f, -2, 10),
-        6.0f,
+        glm::vec3(5, 2, 15),
+        glm::vec3(-5, 2, 15),
+        11.0f,
+        LINEAR,
+        true
+    }, 
+    {   glm::vec3(20, 3, 45),
+        glm::vec3(0, 0, 0),
+        SPACESHIP_BASE_SCALE,
+        glm::vec3(5, 2, 15),
+        glm::vec3(-5, 2, 15),
+        14.5f,
         LINEAR,
         false
-    },
-
-    {
-        glm::vec3(-5, 0, 10),
-        glm::vec3(0, 0, -5),
+    }, 
+    {   glm::vec3(20, 3, 45),
+        glm::vec3(0, 0, 0),
         SPACESHIP_BASE_SCALE,
-        glm::vec3(0),
-        glm::vec3(0, 2, 5),
-        9.0f,
+        glm::vec3(5, 2, 15),
+        glm::vec3(-5, 2, 15),
+        16.5f,
         LINEAR,
-        false
-    },
-
-    {
-        glm::vec3(-5, 0, 0),
-        glm::vec3(0, 0, 5),
-        SPACESHIP_BASE_SCALE,
-        glm::vec3(0),
-        glm::vec3(2.5f, 5, 2),
-        12.0f,
-        LINEAR,
-        false
-    },
-
-    {
-        glm::vec3(0, 2, 4),
-        glm::vec3(0, 0, -5),
-        SPACESHIP_BASE_SCALE,
-        glm::vec3(-2.5,-3,2),
-        glm::vec3(0, 5, 0),
-        15.0f,
-        EASE_OUT,
         false
     }
 };
@@ -400,52 +383,21 @@ static const std::vector<Keyframe> ENEMY_KEYFRAMES = {
         0,
         LINEAR,
         false,
-    },{
-        glm::vec3(4, 0, 5),
-        glm::vec3(0,0,0),
-        ENEMY_BASE_SCALE,
-        glm::vec3(1,0,0),
-        glm::vec3(5,0,0),
-        1.25,
-        LINEAR,
-        false,
-    },{
-        glm::vec3(4, 0, -5),
-        glm::vec3(0,0,0),
-        ENEMY_BASE_SCALE,
-        glm::vec3(0,0,0),
-        glm::vec3(0,0,-6),
-        2.5,
-        LINEAR,
-        false,
-    },{
-        glm::vec3(-4, 0, -5),
-        glm::vec3(0,0,0),
-        ENEMY_BASE_SCALE,
-        glm::vec3(1,0,0),
-        glm::vec3(-5,0,0),
-        3.75,
-        LINEAR,
-        false
-    },{
-        glm::vec3(-4, 0, 5),
-        glm::vec3(0,0,0),
-        ENEMY_BASE_SCALE,
-        glm::vec3(1,0,0),
-        glm::vec3(0,0,0),
-        5,
-        LINEAR,
-        false,
     }
 
 };
 
 
-const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { {glm::vec3(5,0,50),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(5,0,50),  0, LINEAR, false},{glm::vec3(5,0,50),glm::vec3(0,390,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 30, LINEAR, false},   };
+const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { {glm::vec3(25,0,80),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(25,0,60),  0, LINEAR, true},{glm::vec3(25,0,80),glm::vec3(0,390,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 30, LINEAR, false},   };
 
 // apenas rotacionará, quando ser atingida, será arremessada e escalonada para EPSILON/não será mais renderizada, sua posição equivale ao offset.
 const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
-    {glm::vec3(0,0,0), glm::vec3(0,0,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),0, LINEAR, false }
+    {glm::vec3(0,0,0), glm::vec3(0,0,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),11.5f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-165,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),12.0f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-165,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),12.5f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-15,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),13.0f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-15,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),13.5f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-70,0), 1, glm::vec3(0, 0, 0),glm::vec3(0,0,0),14.0f, LINEAR, false }
 
 };
 
@@ -453,23 +405,61 @@ const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
 // camera rotation actually is useless, rotation will be computed by inverse(FORWARD)
 const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
     {
-        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
+        glm::vec3(0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
         0, LINEAR, true
     },
     {
-        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
-        1.5, LINEAR, true
+        glm::vec3(0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
+        2, LINEAR, true
     },
     {
         glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
-        3, LINEAR, true
+        4, LINEAR, true
+    },
+    {
+        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        10.99999, LINEAR, true
+    },{
+        glm::vec3(22, 5, 35), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        11, LINEAR, true
+    },{
+        glm::vec3(27, 5, 45), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        14.5f, LINEAR, true
     }
 };
 const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
     {
         glm::vec3(0,0,6), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
-        0, LINEAR, false
-    }
+        0, LINEAR, true
+    },{
+        glm::vec3(0,0,6), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0),
+        2, LINEAR, true
+    },{
+        glm::vec3(0,0,6), glm::vec3(0),2,glm::vec3(0,0,6), glm::vec3(0),
+        10.99999, LINEAR, true
+    },{
+        glm::vec3(15, 3.5, 35), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(0),
+        11, LINEAR, true
+    },{
+        glm::vec3(20, 3.5, 45), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(0),
+        14.49999, LINEAR, true
+    },{
+        glm::vec3(25, 2, 80), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(0),
+        14.5, LINEAR, true
+    },{
+        glm::vec3(25, 2, 80), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(0),
+        15.0, LINEAR, true
+    },
+    {
+        glm::vec3(25, 2, 80), glm::vec3(0),15,glm::vec3(0,0,6), glm::vec3(0),
+        15.5, LINEAR, true
+    },{
+        glm::vec3(25, 2, 80), glm::vec3(0),15,glm::vec3(0,0,6), glm::vec3(0),
+        16.5, LINEAR, true
+    },{
+        glm::vec3(20, 3.5, 45), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(0),
+        16.5, LINEAR, true
+    },
 };
 
 
@@ -516,7 +506,7 @@ Transform updateScope(float currentTime){
     return keyFrameHandler(
         SCOPE_KEYFRAMES,
         currentTime,
-        true
+        false
 
     );
 
@@ -540,7 +530,7 @@ Transform updateCameraTarget(float currentTime){
 }
 
 int updateSceneMode(float currentTime){
-    if(currentTime < 5.0) return AMBIENT_SCENE;
+    if(currentTime < 7.0) return AMBIENT_SCENE;
      return PROTAGONIST_ARRIVE_SCENE;
     
     
