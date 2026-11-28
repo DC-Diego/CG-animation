@@ -24,6 +24,27 @@ uniform vec3 enemy_position;
 uniform mat4 enemy_rotation;
 uniform float enemy_scale;
 
+uniform vec3 mainAsteroid_position;
+uniform mat4 mainAsteroid_rotation;
+uniform float mainAsteroid_scale;
+
+uniform vec3 scope_position;
+uniform mat4 scope_rotation;
+uniform float scope_scale;
+
+uniform vec3 camera_position;
+uniform mat4 camera_rotation;
+uniform float camera_scale;
+
+uniform vec3 cameraT_position;
+uniform mat4 cameraT_rotation;
+uniform float cameraT_scale;
+
+
+
+
+
+
 //  vec3 enemy_position = vec3(-4,0,5);
 //     mat4 enemy_rotation = rotY(0);
 //     float enemy_scale = 0.4;
@@ -34,9 +55,10 @@ uniform float enemy_scale;
 #define AMBIENT_SCENE 0
 #define PROTAGONIST_ARRIVE_SCENE 1
 #define EXTRACTION_SCENE 2
-#define ENEMY_APPEAR_SCENE 3
-#define ESCAPE_SCENE 4
-#define END_SCENE 5
+#define CHANGE_CRYSTAL 3
+#define ENEMY_APPEAR_SCENE 4
+#define ESCAPE_SCENE 5
+#define END_SCENE 6
 
 int SCENE_MODE = AMBIENT_SCENE;
 
@@ -106,7 +128,7 @@ mat4 rotZ (in float angle)
 // CRYSTAL PROPS:
     vec3 crystal_position = vec3(0,3,0);
     mat4 crystal_rotation = rotY(0);
-    float crystal_scale = 0.25;
+    float crystal_scale = 0.45;
 
 // SPACESHIP PROPS:
     vec3 spaceship_color = vec3(0.3,0.5,1);
@@ -838,8 +860,6 @@ Surface getScope(vec3 p, vec3 position, mat4 t, mat4 scopeRot){
 Surface miningClaw(vec3 p, vec3 position, float s, mat4 t, mat4 angle1, mat4 angle2, mat4 angle3, float openness){
     p = opTransf(p-position, inverse(t))  / s+position;
 
-
-
     Surface claw = Surface(MAX_DIST+1, vec3(0,0,0),0,0,0);
     Surface mainAngular = Surface(sphereDist(p, position, 1), spaceship_color, 0.2, 0.5, 0.3 );
 
@@ -891,6 +911,20 @@ Surface miningClaw(vec3 p, vec3 position, float s, mat4 t, mat4 angle1, mat4 ang
     claw = unionS(claw, clawJoint);
     claw = unionS(claw, upperClaw);
     claw = unionS(claw, downClaw);
+
+
+    if(SCENE_MODE > CHANGE_CRYSTAL){
+        Surface cryst = crystalRock(
+            PIVOT_3,                
+            vec3(0, -2.4, 1),        
+            vec3(0.16,0.48,0.84),
+            crystal_scale*2,           
+            rotX(90)                  
+        );
+        claw = unionS(claw, cryst);
+    }
+
+
 
     claw.d *= s;
     return claw;
@@ -989,13 +1023,14 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
 
     vec3 claw_position = vec3(0,1,6);
     mat4 claw_rotation =  rotY(0);
-    float claw_scale =  0.5;
+    float claw_scale =  0.65;
 
     mat4 claw_angle1 = rotY(90)*rotX(70);
     mat4 claw_angle2 = rotZ(140);
     mat4 claw_angle3 = rotX(40)*rotY(90);
-    float claw_open = 0;
+    float claw_open = 0.2;
     Surface claw = miningClaw(p, position-vec3(0,1.5,0),claw_scale,claw_rotation,claw_angle1, claw_angle2 ,claw_angle3 , claw_open);
+
 
     result = unionS(result, claw);
     result.d *= s;
@@ -1088,7 +1123,7 @@ Surface getDist(vec3 p)
     Surface d = Surface(MAX_DIST+1, vec3(0,0,0), 0,0,0);
     
     
-    if(SCENE_MODE >= AMBIENT_SCENE){
+    if(SCENE_MODE*0 >= AMBIENT_SCENE+10){
         //AMBIENT
         vec3 ringColors[5] = vec3[](
             vec3(0.32, 0.52, 0.72), // Ocean blue
@@ -1130,8 +1165,12 @@ Surface getDist(vec3 p)
         Surface innerRing = Surface(cylinderVerticalDist(pl,vec2(4,0.3)*planetScale),ringColor, 0.15,0.7, 0.15);
         Surface rings = subtractionS(outerRing, innerRing);
 
-        mat4 asteroid_rotation = rotY(iTime*30);
-        Surface mainAst = MainAsteroid(p, vec3(5,0,50), 4, asteroid_rotation);
+        Surface mainAst = MainAsteroid(p, mainAsteroid_position, mainAsteroid_scale, mainAsteroid_rotation);
+
+        if(SCENE_MODE <= CHANGE_CRYSTAL){
+            Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
+            mainAst = unionS(AST_CRYSTAL, mainAst);
+        }
 
 
 
@@ -1142,8 +1181,8 @@ Surface getDist(vec3 p)
     }
    
 
-    Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, crystal_position, 1.8*crystal_scale), vec3(0,0,1),1,1,1 );
     if(SCENE_MODE >= EXTRACTION_SCENE){
+        Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, crystal_position, 1.8*crystal_scale), vec3(0,0,1),1,1,1 );
         if(CRYSTAL_BOUNDING_SPHERE.d <= EPSILON ){
             Surface c1 = crystalRock(p , crystal_position, vec3(0.16,0.48,0.84) ,crystal_scale, crystal_rotation);
             d = unionS(d, c1);
@@ -1154,15 +1193,15 @@ Surface getDist(vec3 p)
 
 
     
-    Surface SPACESHIP_BOUNDING_SPHERE = Surface( sphereDist(p, spaceship_position, 10*spaceship_scale), vec3(0,0,1),1,1,1 );
     if(SCENE_MODE >= PROTAGONIST_ARRIVE_SCENE*0){
+        Surface SPACESHIP_BOUNDING_SPHERE = Surface( sphereDist(p, spaceship_position, 10*spaceship_scale), vec3(0,0,1),1,1,1 );
         if(SPACESHIP_BOUNDING_SPHERE.d <= EPSILON){
 
             //spaceship_rotation = findRotation(planetPosition-spaceship_position, true);
 
+           Surface spaceship = Spaceship(p, spaceship_position, spaceship_rotation , scopeRotation, spaceship_scale);
 
 
-            Surface spaceship = Spaceship(p, spaceship_position, spaceship_rotation , scopeRotation, spaceship_scale);
             d = unionS(d, spaceship);
           //  return d;
         }else{
@@ -1172,9 +1211,9 @@ Surface getDist(vec3 p)
 
 
 
-    Surface ENEMY_BOUND_SPHERE = Surface(sphereDist(p,enemy_position, 5*enemy_scale ), vec3(0,0,1), 1,1,1);
 
     if(SCENE_MODE >= ENEMY_APPEAR_SCENE){
+        Surface ENEMY_BOUND_SPHERE = Surface(sphereDist(p,enemy_position, 5*enemy_scale ), vec3(0,0,1), 1,1,1);
         if( ENEMY_BOUND_SPHERE.d  <= (EPSILON)){
             Surface enemy = Enemy(p, enemy_position, enemy_rotation, enemy_scale);
 
@@ -1316,9 +1355,13 @@ void main()
 {
     vec2 p = (gl_FragCoord.xy-0.5*iResolution)/iResolution.y;
 
-    vec3 CAMERA= vec3 (3.6*0,3.5-0.5,-5.0);
-    vec3 Target = vec3 (0.0,1,10); // CAM TARGET
-    Target = vec3(0,0,6+3*iTime*0);
+    // vec3 CAMERA= vec3 (3.6*0,3.5-0.5,-5.0);
+    // vec3 Target = vec3 (0.0,1,10); // CAM TARGET
+    // Target = vec3(0,0,6+3*iTime*0);
+
+    vec3 CAMERA = camera_position;
+    vec3 Target = cameraT_position;
+
 
     vec3 rd = normalize(vec3(p,1.2));
 
@@ -1333,7 +1376,7 @@ void main()
 
 
     //Target = opTransf(Target, rotY(10.*iTime));
-    mat3 Mc = SetCamera( Target  ,CAMERA);
+    mat3 Mc = SetCamera( Target ,CAMERA);
     rd = Mc*rd;
 
 

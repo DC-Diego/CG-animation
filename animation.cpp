@@ -441,6 +441,37 @@ static const std::vector<Keyframe> ENEMY_KEYFRAMES = {
 };
 
 
+const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { {glm::vec3(5,0,50),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(5,0,50),  0, LINEAR, false},{glm::vec3(5,0,50),glm::vec3(0,390,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 30, LINEAR, false},   };
+
+// apenas rotacionará, quando ser atingida, será arremessada e escalonada para EPSILON/não será mais renderizada, sua posição equivale ao offset.
+const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
+    {glm::vec3(0,0,0), glm::vec3(0,0,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),0, LINEAR, false }
+
+};
+
+
+// camera rotation actually is useless, rotation will be computed by inverse(FORWARD)
+const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
+    {
+        glm::vec3(3.6*0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        0, LINEAR, false
+    }
+};
+const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
+    {
+        glm::vec3(0,0,6), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0),
+        0, LINEAR, false
+    }
+};
+
+
+
+
+
+
+
+
+
 // ============================================================
 // PUBLIC ANIMATION INTERFACE
 // ============================================================
@@ -460,4 +491,42 @@ Transform updateEnemy(float currentTime)
         currentTime,
         true
     );
+}
+
+
+Transform updateMainAsteroid(float currentTime){
+    return keyFrameHandler(
+        MAIN_ASTEROID_KEYFRAMES,
+        currentTime,
+        true
+
+    );
+
+}
+
+Transform updateScope(float currentTime){
+    return keyFrameHandler(
+        SCOPE_KEYFRAMES,
+        currentTime,
+        true
+
+    );
+
+}
+
+Transform updateCamera(float currentTime){
+    return keyFrameHandler(
+        CAMERA_KEYFRAMES,
+        currentTime,
+        false
+    );
+
+}
+Transform updateCameraTarget(float currentTime){
+    return keyFrameHandler(
+        CAMERA_TARGET_KEYFRAMES,
+        currentTime,
+        false
+    );
+
 }

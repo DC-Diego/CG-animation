@@ -331,6 +331,22 @@ int main()
     GLint enemyRotationLoc = glGetUniformLocation(Imageprogram.ID, "enemy_rotation");
     GLint enemyScaleLoc = glGetUniformLocation(Imageprogram.ID, "enemy_scale");
 
+    GLint mainAsteroidPositionLoc = glGetUniformLocation(Imageprogram.ID, "mainAsteroid_position");
+    GLint mainAsteroidRotationLoc = glGetUniformLocation(Imageprogram.ID, "mainAsteroid_rotation");
+    GLint mainAsteroidScaleLoc = glGetUniformLocation(Imageprogram.ID, "mainAsteroid_scale");
+
+    GLint scopePositionLoc = glGetUniformLocation(Imageprogram.ID, "scope_position");
+    GLint scopeRotationLoc = glGetUniformLocation(Imageprogram.ID, "scope_rotation");
+    GLint scopeScaleLoc = glGetUniformLocation(Imageprogram.ID, "scope_scale");
+
+    GLint cameraPositionLoc = glGetUniformLocation(Imageprogram.ID, "camera_position");
+    GLint cameraRotationLoc = glGetUniformLocation(Imageprogram.ID, "camera_rotation");
+    GLint cameraScaleLoc = glGetUniformLocation(Imageprogram.ID, "camera_scale");
+
+    GLint cameraTPositionLoc = glGetUniformLocation(Imageprogram.ID, "cameraT_position");
+    GLint cameraTRotationLoc = glGetUniformLocation(Imageprogram.ID, "cameraT_rotation");
+    GLint cameraTScaleLoc = glGetUniformLocation(Imageprogram.ID, "cameraT_scale");
+
 
 
 
@@ -494,6 +510,10 @@ int main()
 
             Transform spaceship = updateSpaceship(currentTime);
             Transform enemy = updateEnemy( fmod(currentTime, 5.0f));
+            Transform mainAsteroid = updateMainAsteroid( fmod(currentTime/10, 30.0f));
+            Transform scope = updateScope( currentTime);
+            Transform camera = updateCamera( currentTime);
+            Transform cameraT = updateCameraTarget( currentTime);
 
             glUniform3fv( spaceshipPositionLoc, 1,glm::value_ptr(spaceship.position) );
             glUniformMatrix4fv( spaceshipRotationLoc,1,GL_FALSE,glm::value_ptr(spaceship.rotation) );
@@ -503,6 +523,21 @@ int main()
             glUniformMatrix4fv( enemyRotationLoc,1,GL_FALSE,glm::value_ptr(enemy.rotation) );
             glUniform1f( enemyScaleLoc, enemy.scale);
 
+            glUniform3fv( mainAsteroidPositionLoc, 1,glm::value_ptr(mainAsteroid.position) );
+            glUniformMatrix4fv( mainAsteroidRotationLoc,1,GL_FALSE,glm::value_ptr(mainAsteroid.rotation) );
+            glUniform1f( mainAsteroidScaleLoc, mainAsteroid.scale);
+            
+            glUniform3fv( scopePositionLoc, 1,glm::value_ptr(scope.position) );
+            glUniformMatrix4fv( scopeRotationLoc,1,GL_FALSE,glm::value_ptr(scope.rotation) );
+            glUniform1f( scopeScaleLoc, scope.scale);
+
+            glUniform3fv( cameraPositionLoc, 1,glm::value_ptr(camera.position) );
+            glUniformMatrix4fv( cameraRotationLoc,1,GL_FALSE,glm::value_ptr(camera.rotation) );
+            glUniform1f( cameraScaleLoc, camera.scale); 
+            
+            glUniform3fv( cameraTPositionLoc, 1,glm::value_ptr(cameraT.position) );
+            glUniformMatrix4fv( cameraTRotationLoc,1,GL_FALSE,glm::value_ptr(cameraT.rotation) );
+            glUniform1f( cameraTScaleLoc, cameraT.scale);
 
 
             glDrawElements(

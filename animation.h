@@ -29,3 +29,7 @@ struct Transform {
 
 Transform updateSpaceship(float currentTime);
 Transform updateEnemy(float currentTime);
+Transform updateMainAsteroid(float currentTime);
+Transform updateScope(float currentTime);
+Transform updateCamera(float currentTime);
+Transform updateCameraTarget(float currentTime);
