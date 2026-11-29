@@ -19,6 +19,7 @@ enum SCENE_MODE{
     ENEMY_APPEAR_SCENE,
     SCOPE_EXPLOSION_SCENE,
     ESCAPE_SCENE,
+    MISSILE_SHOT_SCENE,
     END_SCENE
 }; 
 
@@ -55,3 +56,6 @@ Transform updateBullet1(float currentTime);
 Transform updateBullet2(float currentTime);
 Transform updateBullet3(float currentTime);
 Transform updateExplosion(float currentTime);
+
+Transform updateMissileL(float currentTime);
+Transform updateMissileR(float currentTime);

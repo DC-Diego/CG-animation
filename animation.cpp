@@ -394,15 +394,10 @@ static const std::vector<Keyframe> SP_KEYFRAMES = {
     }, {   
         glm::vec3(42, 5, 82), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(32, 5, 72), 30.0f, LINEAR,false
     }, {   
-        glm::vec3(25, 5, 58), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(18, 2, 13), 31.0f, LINEAR,false
+        glm::vec3(30, 5, 50), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(18, 2, 13), 31.0f, LINEAR,false
     }, 
     
 };
-
-
-
-
-
 
 // ============================================================
 // ENEMY KEYFRAMES
@@ -412,18 +407,38 @@ static const float ENEMY_BASE_SCALE = 0.4f;
 
 static const std::vector<Keyframe> ENEMY_KEYFRAMES = {
     {
-        glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(-10,-4,-17), glm::vec3(-10,-5,-17),
-        22.5,LINEAR,true,
+        glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(-10,-4,-17), glm::vec3(-10,-5,-17),22.5,LINEAR,true,
     }, {
         glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(-10,-4,-17), glm::vec3(30,7,72),30.0,LINEAR,true
     }, {
         glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(0), glm::vec3(30,4,72),31.0,LINEAR,false
     }, {
-        glm::vec3(25, 5, 58), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(0), glm::vec3(-10,-5,-17),
-        33.0,LINEAR,false
+        glm::vec3(25, 5, 58), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),33.0,LINEAR,true
+    }, {
+        glm::vec3(23, 5, 56), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),33.5,LINEAR,true
+    }, {
+        glm::vec3(19, 5, 52), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),34.5,LINEAR,true
     },
 };
 
+// ============================================================
+// MISSILE KEYFRAMES vec3(-0.6, -0.8, -3.5)*enemy_scale
+// ============================================================
+static const std::vector<Keyframe> MISSILE_LEFT_KEYFRAMES = {
+    { glm::vec3(23.54, 4.68, 54.69), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 33.5, LINEAR, true },
+    { glm::vec3(19.54, 4.48, 50.69), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 34.5, LINEAR, true },
+    { glm::vec3(24.54, 4.48, 42.69), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 35.5, LINEAR, true },
+};
+
+static const std::vector<Keyframe> MISSILE_RIGHT_KEYFRAMES = {
+    { glm::vec3(23.95, 4.68, 54.94), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 33.5, LINEAR, true },
+    { glm::vec3(19.95, 4.48, 50.94), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 34.5, LINEAR, true },
+    { glm::vec3(24.95, 4.48, 42.94), glm::vec3(0,0,0), 0.24f, glm::vec3(5,0,-8), glm::vec3(0), 35.5, LINEAR, true },
+};
+
+// ============================================================
+// MAIN ASTEROID KEYFRAMES
+// ============================================================
 
 const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { {glm::vec3(25,0,80),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(25,0,60),  0, LINEAR, true},{glm::vec3(25,0,80),glm::vec3(0,35,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, false},
     {glm::vec3(45,0,80),glm::vec3(0,45,10),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, false},   };
@@ -472,6 +487,16 @@ const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
         glm::vec3(58, 8, 94), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 26.5f, LINEAR, true
     },{
         glm::vec3(55, 9, 78), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 26.5f, LINEAR, true
+    },{
+        glm::vec3(55, 9, 78), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 33.0f, LINEAR, true
+    },{
+        glm::vec3(29, 4.5, 56), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 33.0f, LINEAR, true
+    },{
+        glm::vec3(27, 4.5, 54), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 33.5f, LINEAR, true
+    },{
+        glm::vec3(23, 4.5, 50), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 34.5f, LINEAR, true
+    },{
+        glm::vec3(23, 4.5, 50), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 35.5f, LINEAR, true
     }
 };
 const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
@@ -515,6 +540,16 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
         glm::vec3(65, 10, 95), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.5, EASE_OUT, true
     },{
         glm::vec3(45, 5, 79), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.5, EASE_OUT, true
+    },{
+        glm::vec3(45, 5, 79), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 33, EASE_OUT, true
+    },{
+        glm::vec3(25, 5, 57), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 33, LINEAR, true
+    },{
+        glm::vec3(23, 5, 55), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 33.5, LINEAR, true
+    },{
+        glm::vec3(19, 5, 51), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 34.5, LINEAR, true
+    },{
+        glm::vec3(19, 5, 51), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 35.5, LINEAR, true
     },
 };
 
@@ -695,6 +730,15 @@ Transform updateExplosion(float currentTime){
 
 }
 
+Transform updateMissileL(float currentTime){
+    return keyFrameHandler(
+        MISSILE_LEFT_KEYFRAMES, currentTime,true);
+}
+Transform updateMissileR(float currentTime){
+    return keyFrameHandler(
+        MISSILE_RIGHT_KEYFRAMES, currentTime,true);
+}
+
 
 
 
@@ -706,7 +750,8 @@ int updateSceneMode(float currentTime){
     if(currentTime < 22.0) return CHANGE_CRYSTAL;
     if(currentTime < 27.9) return ENEMY_APPEAR_SCENE;
     if(currentTime < 28.2)return SCOPE_EXPLOSION_SCENE;
-    return ESCAPE_SCENE;
+    if(currentTime < 33.5)return ESCAPE_SCENE;
+    return MISSILE_SHOT_SCENE;
     
     // return END_SCENE;
 }

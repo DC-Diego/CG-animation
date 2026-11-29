@@ -56,6 +56,17 @@ uniform float bullet_3_scale;
 
 uniform float explosion;
 
+uniform vec3 missileL_position;
+uniform mat4 missileL_rotation;
+uniform float missileL_scale;
+
+uniform vec3 missileR_position;
+uniform mat4 missileR_rotation;
+uniform float missileR_scale;
+
+
+
+
 
 //  vec3 enemy_position = vec3(-4,0,5);
 //     mat4 enemy_rotation = rotY(0);
@@ -71,7 +82,8 @@ uniform float explosion;
 #define ENEMY_APPEAR_SCENE 4
 #define SCOPE_EXPLOSION_SCENE 5
 #define ESCAPE_SCENE 6
-#define END_SCENE 7
+#define MISSILE_SHOT_SCENE 7
+#define END_SCENE 8
 
 // int SCENE_MODE = AMBIENT_SCENE;
 
@@ -1245,13 +1257,23 @@ Surface getDist(vec3 p)
 
     }
 
+    if(SCENE_MODE >= MISSILE_SHOT_SCENE){
+        // vec3 leftMissileOffset = vec3(-0.6, -0.8, -3.5)*enemy_scale;
+        // vec3 rightMissileOffset = vec3( 0.6, -0.8, -3.5)*enemy_scale;
 
+        Surface ml1 = Missile(p, missileL_position, 0.2, missileL_scale, missileL_rotation);
+        Surface mr1 = Missile(p, missileR_position, 0.2, missileR_scale, missileR_rotation);
+
+        d = unionS(d, ml1);
+        d = unionS(d, mr1);
+    }
 
 
     if(SCENE_MODE >= ENEMY_APPEAR_SCENE){
         Surface ENEMY_BOUND_SPHERE = Surface(sphereDist(p,enemy_position, 5*enemy_scale ), vec3(0,0,1), 1,1,1);
         if( ENEMY_BOUND_SPHERE.d  <= (BOUND_MARGIN)){
             Surface enemy = Enemy(p, enemy_position, enemy_rotation, enemy_scale);
+
 
             vec3 leftMissileOffset  = vec3(-0.6, -0.8, -3.5)*enemy_scale;
             vec3 rightMissileOffset = vec3( 0.6, -0.8, -3.5)*enemy_scale;
@@ -1263,10 +1285,10 @@ Surface getDist(vec3 p)
             // Attached missiles
             Surface missile1 = Missile(p, leftMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
             Surface missile2 = Missile(p, rightMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
-
-            d = unionS(d, enemy);
             d = unionS(d, missile1);
             d = unionS(d, missile2);
+
+            d = unionS(d, enemy);
         }else{
             d = unionS(ENEMY_BOUND_SPHERE,d);
         }

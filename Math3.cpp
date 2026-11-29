@@ -362,6 +362,14 @@ int main()
 
     GLint ExplosionLoc = glGetUniformLocation(Imageprogram.ID, "explosion");
     
+    GLint MissileLPositionLoc = glGetUniformLocation(Imageprogram.ID, "missileL_position");
+    GLint MissileLRotationLoc = glGetUniformLocation(Imageprogram.ID, "missileL_rotation");
+    GLint MissileLScaleLoc = glGetUniformLocation(Imageprogram.ID, "missileL_scale");
+    
+    GLint MissileRPositionLoc = glGetUniformLocation(Imageprogram.ID, "missileR_position");
+    GLint MissileRRotationLoc = glGetUniformLocation(Imageprogram.ID, "missileR_rotation");
+    GLint MissileRScaleLoc = glGetUniformLocation(Imageprogram.ID, "missileR_scale");
+
     
     // --------------------------------------------------------
     // VERTEX ARRAY / BUFFERS
@@ -475,7 +483,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime())+25;
+            static_cast<float>(glfwGetTime())+32;
 
         // Input
         processInput(
@@ -533,6 +541,8 @@ int main()
             Transform clawAngle2 = updateClawAngle2( currentTime);
             Transform clawAngle3 = updateClawAngle3( currentTime);
 
+            Transform missileL = updateMissileL( currentTime);
+            Transform missileR = updateMissileR( currentTime);
 
 
             glUniform3fv( spaceshipPositionLoc, 1,glm::value_ptr(spaceship.position) );
@@ -575,6 +585,13 @@ int main()
 
             glUniform1f(ExplosionLoc,updateExplosion(currentTime).scale);
 
+            glUniform3fv( MissileLPositionLoc, 1,glm::value_ptr(missileL.position) );
+            glUniformMatrix4fv( MissileLRotationLoc,1,GL_FALSE,glm::value_ptr(missileL.rotation) );
+            glUniform1f( MissileLScaleLoc, missileL.scale);
+            
+            glUniform3fv( MissileRPositionLoc, 1,glm::value_ptr(missileR.position) );
+            glUniformMatrix4fv( MissileRRotationLoc,1,GL_FALSE,glm::value_ptr(missileR.rotation) );
+            glUniform1f( MissileRScaleLoc, missileR.scale);
 
 
             glDrawElements(
