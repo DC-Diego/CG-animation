@@ -46,3 +46,7 @@ Transform updateCamera(float currentTime);
 Transform updateCameraTarget(float currentTime);
 
 int updateSceneMode(float currentTime);
+
+Transform updateClawAngle1(float currentTime);
+Transform updateClawAngle2(float currentTime);
+Transform updateClawAngle3(float currentTime);

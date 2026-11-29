@@ -379,7 +379,7 @@ static const std::vector<Keyframe> SP_KEYFRAMES = {
         glm::vec3(18, 2, 13),
         glm::vec3(18, 2, 13),
         19.5f,
-        LINEAR,
+        EASE_OUT,
         false
     }, 
     
@@ -417,7 +417,9 @@ const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
     {glm::vec3(0,0,0), glm::vec3(0,-165,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),12.5f, LINEAR, false },
     {glm::vec3(0,0,0), glm::vec3(0,-15,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),13.0f, LINEAR, false },
     {glm::vec3(0,0,0), glm::vec3(0,-15,0), 1, glm::vec3(0,0,0),glm::vec3(0,0,0),13.5f, LINEAR, false },
-    {glm::vec3(0,0,0), glm::vec3(0,-70,0), 1, glm::vec3(0, 0, 0),glm::vec3(0,0,0),14.0f, LINEAR, false }
+    {glm::vec3(0,0,0), glm::vec3(0,-70,0), 1, glm::vec3(0, 0, 0),glm::vec3(0,0,0),14.0f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,-70,0), 1, glm::vec3(0, 0, 0),glm::vec3(0,0,0),16.5f, LINEAR, false },
+    {glm::vec3(0,0,0), glm::vec3(0,0,0), 1, glm::vec3(0, 0, 0),glm::vec3(0,0,0),18.0f, LINEAR, false }
 
 };
 
@@ -496,7 +498,7 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
         glm::vec3(23, 3.5, 60), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55),
         18.0, EASE_OUT, true
     },{
-        glm::vec3(45, 0, 80), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55),
+        glm::vec3(45, 0, 80), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55),
         18.0, EASE_OUT, false
     },
     // {
@@ -507,10 +509,25 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
 
 
 
+// ============================================================
+// CLAW ANIMATION
+// ============================================================
 
+const static std::vector<Keyframe> CLAW1_KEYFRAMES = {
+    { glm::vec3(70,90,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
+    { glm::vec3(0,90,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
 
+};
+const static std::vector<Keyframe> CLAW2_KEYFRAMES = {
+    { glm::vec3(0,0,140), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
+    { glm::vec3(0,0,50), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
 
+};
+const static std::vector<Keyframe> CLAW3_KEYFRAMES = {
+    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0.0,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
+    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0.0,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
 
+};
 
 
 // ============================================================
@@ -571,11 +588,30 @@ Transform updateCameraTarget(float currentTime){
     );
 
 }
+Transform updateClawAngle1(float currentTime){
+
+    return keyFrameHandler(
+        CLAW1_KEYFRAMES, currentTime,false);
+
+}
+Transform updateClawAngle2(float currentTime){
+    return keyFrameHandler(
+        CLAW2_KEYFRAMES, currentTime,false);
+
+}
+Transform updateClawAngle3(float currentTime){
+    return keyFrameHandler(
+        CLAW3_KEYFRAMES, currentTime,false);
+
+}
+
+
 
 int updateSceneMode(float currentTime){
     if(currentTime < 7.0) return AMBIENT_SCENE;
-     return PROTAGONIST_ARRIVE_SCENE;
-    
+    if(currentTime < 19.5) return PROTAGONIST_ARRIVE_SCENE;
+    return EXTRACTION_SCENE;
     
     // return END_SCENE;
 }
+

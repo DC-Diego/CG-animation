@@ -10,6 +10,7 @@ out vec4 C;
 #define MAX_DIST 150.
 #define SURF_DIST .01
 #define EPSILON .01
+#define BOUND_MARGIN 0.5
 #define toDegrees 180/PI
 #define PI 3.14159265359
 float dot2( in vec2 v ) { return dot(v,v); }
@@ -40,6 +41,11 @@ uniform vec3 cameraT_position;
 uniform mat4 cameraT_rotation;
 uniform float cameraT_scale;
 
+
+uniform vec3 claw_angle1;
+uniform vec3 claw_angle2;
+uniform vec3 claw_angle3;
+uniform float claw_open;
 
 uniform int SCENE_MODE;
 
@@ -614,8 +620,8 @@ Surface crystal(vec3 p, vec3 crystalPosition, vec3 color, float s, mat4 t)
 
 Surface crystalRock(vec3 p, vec3 position, vec3 color, float s, mat4 t)
 {
-    Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, position, 1.8*s), vec3(0,0,1),1,1,1 );
-    if(CRYSTAL_BOUNDING_SPHERE.d > EPSILON ){
+    Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, position, 1.8*s), -vec3(0,0,1),1,1,1 );
+    if(CRYSTAL_BOUNDING_SPHERE.d > BOUND_MARGIN ){
         return CRYSTAL_BOUNDING_SPHERE;
     }
 
@@ -673,7 +679,7 @@ Surface Missile(vec3 p, vec3 missilePosition, float radius, float s, mat4 t)
 
     float bound = cylinderVerticalDist(q, vec2(radius*1.5,2))*s;
 
-    if(bound > EPSILON) return Surface(bound, vec3(0), 0.0, 0.0, 0.0);
+    if(bound > BOUND_MARGIN) return Surface(bound, vec3(0), 0.0, 0.0, 0.0);
 
     // Warhead
     Surface warhead = Surface(
@@ -920,12 +926,12 @@ Surface miningClaw(vec3 p, vec3 position, float s, mat4 t, mat4 angle1, mat4 ang
     claw = unionS(claw, downClaw);
 
 
-    if(SCENE_MODE > CHANGE_CRYSTAL){
+    if(SCENE_MODE > CHANGE_CRYSTAL*0){
         Surface cryst = crystalRock(
             PIVOT_3,                
             vec3(0, -2.4, 1),        
             vec3(0.16,0.48,0.84),
-            crystal_scale*2,           
+            crystal_scale*2.5,           
             rotX(90)                  
         );
         claw = unionS(claw, cryst);
@@ -1034,11 +1040,11 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
     mat4 claw_rotation =  rotY(0);
     float claw_scale =  0.65;
 
-    mat4 claw_angle1 = rotY(90)*rotX(70);
-    mat4 claw_angle2 = rotZ(140);
-    mat4 claw_angle3 = rotX(40)*rotY(90);
-    float claw_open = 0.2;
-    Surface claw = miningClaw(p, position-vec3(0,1.5,0),claw_scale,claw_rotation,claw_angle1, claw_angle2 ,claw_angle3 , claw_open);
+    mat4 claw_angle1w = rotY( claw_angle1.y  )*rotX(claw_angle1.x);
+    mat4 claw_angle2w = rotZ(claw_angle2.z);
+    mat4 claw_angle3w = rotX(claw_angle3.x)*rotY(claw_angle3.y);
+    // float claw_open = 0.2;
+    Surface claw = miningClaw(p, position-vec3(0,1.5,0),claw_scale,claw_rotation,claw_angle1w, claw_angle2w ,claw_angle3w , claw_open);
 
 
     result = unionS(result, claw);
@@ -1051,7 +1057,7 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
 Surface simpleAsteroid(vec3 p, vec3 position, float r, mat4 t, vec3 rockColor) {
     Surface ASTEROID_BOUNDING_SPHERE = Surface(sphereDist(p,position,1.2*r), vec3(0),0,0,0);
     
-    if(ASTEROID_BOUNDING_SPHERE.d > EPSILON){
+    if(ASTEROID_BOUNDING_SPHERE.d > BOUND_MARGIN){
         return ASTEROID_BOUNDING_SPHERE;
     }
     vec3 q = opTransf(p - position, inverse(t));
@@ -1191,23 +1197,10 @@ Surface getDist(vec3 p)
         d = unionS(d, rings);   
         d = unionS(asteroid, unionS(asteroid2, unionS(asteroid3, unionS(asteroid4, unionS(asteroid5,unionS(asteroid6,d))))));
     }
-   
-
-    // if(SCENE_MODE >= EXTRACTION_SCENE){
-    //     Surface CRYSTAL_BOUNDING_SPHERE = Surface( sphereDist(p, crystal_position, 1.8*crystal_scale), vec3(0,0,1),1,1,1 );
-    //     if(CRYSTAL_BOUNDING_SPHERE.d <= EPSILON ){
-    //         Surface c1 = crystalRock(p , crystal_position, vec3(0.16,0.48,0.84) ,crystal_scale, crystal_rotation);
-    //         d = unionS(d, c1);
-    //     }else{
-    //         d = unionS(d, CRYSTAL_BOUNDING_SPHERE);
-    //     }
-    // }  
-
-
-    
+  
     if(SCENE_MODE >= PROTAGONIST_ARRIVE_SCENE){
         Surface SPACESHIP_BOUNDING_SPHERE = Surface( sphereDist(p, spaceship_position, 10*spaceship_scale), vec3(0,0,1),1,1,1 );
-        if(SPACESHIP_BOUNDING_SPHERE.d <= EPSILON){
+        if(SPACESHIP_BOUNDING_SPHERE.d < BOUND_MARGIN){
 
             //spaceship_rotation = findRotation(planetPosition-spaceship_position, true);
 
@@ -1226,7 +1219,7 @@ Surface getDist(vec3 p)
 
     if(SCENE_MODE >= ENEMY_APPEAR_SCENE){
         Surface ENEMY_BOUND_SPHERE = Surface(sphereDist(p,enemy_position, 5*enemy_scale ), vec3(0,0,1), 1,1,1);
-        if( ENEMY_BOUND_SPHERE.d  <= (EPSILON)){
+        if( ENEMY_BOUND_SPHERE.d  <= (BOUND_MARGIN)){
             Surface enemy = Enemy(p, enemy_position, enemy_rotation, enemy_scale);
 
             vec3 leftMissileOffset  = vec3(-0.6, -0.8, -3.5)*enemy_scale;
@@ -1400,7 +1393,7 @@ void main()
     vec3 col;
 
     Surface s = rayMarching(CAMERA,rd);
-    if(s.d<MAX_DIST )
+    if(s.d<MAX_DIST  )
     {
         vec3 po= CAMERA+s.d*rd;
         col= getLight(po,CAMERA,s);

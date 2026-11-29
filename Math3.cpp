@@ -349,6 +349,10 @@ int main()
 
     GLint SceneModeLoc = glGetUniformLocation(Imageprogram.ID, "SCENE_MODE");
 
+    GLint claw1Loc = glGetUniformLocation(Imageprogram.ID, "claw_angle1");
+    GLint claw2Loc = glGetUniformLocation(Imageprogram.ID, "claw_angle2");
+    GLint claw3Loc = glGetUniformLocation(Imageprogram.ID, "claw_angle3");
+    GLint clawOpenLoc = glGetUniformLocation(Imageprogram.ID, "claw_open");
 
 
     // --------------------------------------------------------
@@ -463,7 +467,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime())+15;
+            static_cast<float>(glfwGetTime())+18;
 
         // Input
         processInput(
@@ -517,6 +521,12 @@ int main()
             Transform camera = updateCamera( currentTime);
             Transform cameraT = updateCameraTarget( currentTime);
 
+            Transform clawAngle1 = updateClawAngle1( currentTime);
+            Transform clawAngle2 = updateClawAngle2( currentTime);
+            Transform clawAngle3 = updateClawAngle3( currentTime);
+
+
+
             glUniform3fv( spaceshipPositionLoc, 1,glm::value_ptr(spaceship.position) );
             glUniformMatrix4fv( spaceshipRotationLoc,1,GL_FALSE,glm::value_ptr(spaceship.rotation) );
             glUniform1f( spaceshipScaleLoc, spaceship.scale);
@@ -541,7 +551,16 @@ int main()
             glUniformMatrix4fv( cameraTRotationLoc,1,GL_FALSE,glm::value_ptr(cameraT.rotation) );
             glUniform1f( cameraTScaleLoc, cameraT.scale);
 
+            glUniform3fv( claw1Loc,1,glm::value_ptr(clawAngle1.position) );
+            glUniform3fv( claw2Loc,1,glm::value_ptr(clawAngle2.position) );
+            glUniform3fv( claw3Loc,1,glm::value_ptr(clawAngle3.position) );
+            glUniform1f( clawOpenLoc, clawAngle3.scale);
+
+
             glUniform1i(SceneModeLoc, updateSceneMode(currentTime));
+
+
+
 
             glDrawElements(
                 GL_TRIANGLES,
