@@ -49,7 +49,12 @@ uniform float claw_open;
 
 uniform int SCENE_MODE;
 uniform float bullet_1;
+uniform float bullet_2;
+uniform vec3  bullet_3_position;
+uniform mat4  bullet_3_rotation;
+uniform float bullet_3_scale;
 
+uniform float explosion;
 
 
 //  vec3 enemy_position = vec3(-4,0,5);
@@ -64,8 +69,9 @@ uniform float bullet_1;
 #define EXTRACTION_SCENE 2
 #define CHANGE_CRYSTAL 3
 #define ENEMY_APPEAR_SCENE 4
-#define ESCAPE_SCENE 5
-#define END_SCENE 6
+#define SCOPE_EXPLOSION_SCENE 5
+#define ESCAPE_SCENE 6
+#define END_SCENE 7
 
 // int SCENE_MODE = AMBIENT_SCENE;
 
@@ -1034,8 +1040,15 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
     hull = unionS(turbineLeft, hull);
     hull = unionS(turbineRight, hull);
 
-    Surface scope = getScope(p, position, rotX(0), scopeRotation);
-    hull = unionS(hull, scope);
+
+    if(SCENE_MODE <  ESCAPE_SCENE){
+        Surface scope = getScope(p, position, rotX(0), scopeRotation);
+        if(SCENE_MODE == SCOPE_EXPLOSION_SCENE){
+            Surface explosionB = Surface(sphereDist(p,position+vec3(0,2,0), explosion*1), vec3(1,0.5,0),1,0,1);
+            hull = unionS(hull, explosionB);
+        }
+        hull = unionS(hull, scope);
+    }
 
     Surface result = unionS(visor, hull);
 
@@ -1170,7 +1183,7 @@ Surface getDist(vec3 p)
         Surface asteroid  = simpleAsteroid(p, vec3(-4,3, 3 ), 0.8, rotY(32+iTime*2), vec3(0.32, 0.33, 0.35));
         Surface asteroid2 = simpleAsteroid(p, vec3(8,-4.5,9), 0.7, rotX(32-iTime*2), vec3(0.38, 0.34, 0.29));
         Surface asteroid3 = simpleAsteroid(p, vec3(-2,0.1, 0.8  ), 1.2,rotZ(32*3-2*iTime), vec3(0.12, 0.12, 0.13));
-        Surface asteroid4 = simpleAsteroid(p, vec3(13,3,20), 1.8, rotY(32*4-iTime*4) ,vec3(0.58, 0.56, 0.52));
+        Surface asteroid4 = simpleAsteroid(p, vec3(14,3,20), 1.8, rotY(32*4-iTime*4) ,vec3(0.58, 0.56, 0.52));
         Surface asteroid5 = simpleAsteroid(p, vec3(0,-2,22), 0.9, rotX(iTime*5), vec3(0.38, 0.34, 0.29));
         Surface asteroid6 = simpleAsteroid(p, vec3(18,-4.5,40), 1.7, rotZ(32-iTime*2), vec3(0.34, 0.29,0.38));
         //Surface sun = Surface( sphereDist(p,vec3(15,5,30),3), vec3(1,0.9,0),1,1,0);
@@ -1216,6 +1229,20 @@ Surface getDist(vec3 p)
         }else{
             d = unionS(d, SPACESHIP_BOUNDING_SPHERE);
         }
+    }
+
+
+    if(SCENE_MODE >= ENEMY_APPEAR_SCENE && SCENE_MODE < ESCAPE_SCENE){
+        Surface br1 = Bullet(p, enemy_position +normalize(spaceship_position+vec3(0,1,0)-enemy_position-opTransf(vec3(1,-1,0), enemy_rotation))*bullet_2 ,1,rotY(45));
+        Surface bl1 = Bullet(p,enemy_position+ normalize(spaceship_position+vec3(0,1,0)-enemy_position-opTransf(vec3(-1,-1,0), enemy_rotation))*bullet_2 ,1,rotY(55));
+
+
+        Surface br2 = Bullet(p, bullet_3_position + (1-bullet_3_scale)*opTransf(vec3(1,0,0), enemy_rotation),1,rotY(5)*(bullet_3_rotation));
+        Surface bl2 = Bullet(p, bullet_3_position + (1-bullet_3_scale)*opTransf(vec3(-1,0,0), enemy_rotation),1,rotY(-5)*(bullet_3_rotation));
+
+        d = unionS(d,bl1); d = unionS(d,br1);
+        d = unionS(d,bl2); d = unionS(d,br2);
+
     }
 
 

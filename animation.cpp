@@ -386,10 +386,22 @@ static const std::vector<Keyframe> SP_KEYFRAMES = {
         glm::vec3(18, 2, 13),
         19.5f,
         EASE_OUT,
-        false
+        true
+    }, {   
+        glm::vec3(45, 5, 78), glm::vec3(0, 0, 0),SPACESHIP_BASE_SCALE, glm::vec3(18, 2, 13),glm::vec3(44, 5, 78), 28.5f, EASE_IN, false
+    }, {   
+        glm::vec3(45, 5, 78), glm::vec3(0, 0, 0),SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0),glm::vec3(46, 5, 85), 28.5f, EASE_IN, false
+    }, {   
+        glm::vec3(42, 5, 82), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(32, 5, 72), 30.0f, LINEAR,false
+    }, {   
+        glm::vec3(25, 5, 58), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(18, 2, 13), 31.0f, LINEAR,false
     }, 
     
 };
+
+
+
+
 
 
 // ============================================================
@@ -402,7 +414,14 @@ static const std::vector<Keyframe> ENEMY_KEYFRAMES = {
     {
         glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(-10,-4,-17), glm::vec3(-10,-5,-17),
         22.5,LINEAR,true,
-    }
+    }, {
+        glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(-10,-4,-17), glm::vec3(30,7,72),30.0,LINEAR,true
+    }, {
+        glm::vec3(65, 10, 95), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(0), glm::vec3(30,4,72),31.0,LINEAR,false
+    }, {
+        glm::vec3(25, 5, 58), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(0), glm::vec3(-10,-5,-17),
+        33.0,LINEAR,false
+    },
 };
 
 
@@ -449,6 +468,10 @@ const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
         glm::vec3(55, 5, 78), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 22.5f, LINEAR, true
     },    {
         glm::vec3(58, 8, 94), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 22.5f, LINEAR, true
+    },    {
+        glm::vec3(58, 8, 94), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 26.5f, LINEAR, true
+    },{
+        glm::vec3(55, 9, 78), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 26.5f, LINEAR, true
     }
 };
 const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
@@ -475,9 +498,11 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
     },{
         glm::vec3(23, 3.5, 60), glm::vec3(0),-3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 18.0, EASE_OUT, true
     },{
-        glm::vec3(45, 0, 80), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 18.0, EASE_OUT, true
+        // glm::vec3(45, 0, 80), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 18.0, EASE_OUT, true
+        glm::vec3(45, 2.5, 79), glm::vec3(0),-2,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 18.0, EASE_OUT, true
     },{
-        glm::vec3(45, 0, 80), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 22.5, EASE_OUT, true
+        // glm::vec3(45, 0, 80), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 22.5, EASE_OUT, true
+        glm::vec3(45, 2.5, 79), glm::vec3(0),-2,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 22.5, EASE_OUT, true
     },{
         glm::vec3(65, 10, 95), glm::vec3(0),-5,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 22.5, EASE_OUT, true
     },{
@@ -486,7 +511,11 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
         glm::vec3(65, 10, 95), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 24, EASE_OUT, true
     },{
         glm::vec3(65, 10, 95), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 24.5, EASE_OUT, true
-    }
+    },{
+        glm::vec3(65, 10, 95), glm::vec3(0),3,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.5, EASE_OUT, true
+    },{
+        glm::vec3(45, 5, 79), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.5, EASE_OUT, true
+    },
 };
 
 
@@ -499,13 +528,45 @@ const static std::vector<Keyframe> BULLET_1_KEYFRAMES = {
     {
         glm::vec3(0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 25, LINEAR, true
     },  {
-        glm::vec3(0), glm::vec3(0),20,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 25.5, LINEAR, true
+        glm::vec3(0), glm::vec3(0),20,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 25.4, LINEAR, true
     }, {
-        glm::vec3(0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 25.5, LINEAR, true
+        glm::vec3(0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 25.4, LINEAR, true
     },  {
-        glm::vec3(0), glm::vec3(0),20,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.5, LINEAR, true
+        glm::vec3(0), glm::vec3(0),20,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 26.0, LINEAR, true
     },  
 };
+
+const static std::vector<Keyframe> BULLET_2_KEYFRAMES = {
+    {
+        glm::vec3(0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27, LINEAR, true
+    },  {
+        glm::vec3(0), glm::vec3(0),80,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27.5, LINEAR, true
+    }
+};
+
+const static std::vector<Keyframe> BULLET_3_KEYFRAMES = {
+    {
+        glm::vec3(65, 1000, 95), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27.5, LINEAR, true
+    },  {
+        glm::vec3(65, 10, 95), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27.5, LINEAR, true
+    },  {
+        // glm::vec3(45, 5.6, 78), glm::vec3(0),1,glm::vec3(-20,-4.4,-17)*0, glm::vec3(23.5, 2, 55), 28 , LINEAR, true
+        glm::vec3(45, 5.6, 78), glm::vec3(0),1,glm::vec3(0), glm::vec3(23.5, 2, 55), 28 , LINEAR, true
+    }
+};
+
+// ============================================================
+// EXPLOSION ANIMATION
+// ============================================================
+
+const static std::vector<Keyframe> EXPLOSION_KEYFRAMES = {
+    {
+        glm::vec3(65, 1000, 95), glm::vec3(0),0.01,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27.9, EASE_IN, true
+    },  {
+        glm::vec3(65, 10, 95), glm::vec3(0),2,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 28.2, LINEAR, true
+    },
+};
+
 
 // ============================================================
 // CLAW ANIMATION
@@ -617,6 +678,22 @@ Transform updateBullet1(float currentTime){
         BULLET_1_KEYFRAMES, currentTime,false);
 
 }
+Transform updateBullet2(float currentTime){
+    return keyFrameHandler(
+        BULLET_2_KEYFRAMES, currentTime,false);
+
+}
+Transform updateBullet3(float currentTime){
+    return keyFrameHandler(
+        BULLET_3_KEYFRAMES, currentTime,true);
+
+}
+
+Transform updateExplosion(float currentTime){
+    return keyFrameHandler(
+        EXPLOSION_KEYFRAMES, currentTime,true);
+
+}
 
 
 
@@ -627,7 +704,9 @@ int updateSceneMode(float currentTime){
     if(currentTime < 19.5) return PROTAGONIST_ARRIVE_SCENE;
     if(currentTime < 21) return EXTRACTION_SCENE;
     if(currentTime < 22.0) return CHANGE_CRYSTAL;
-    return ENEMY_APPEAR_SCENE;
+    if(currentTime < 27.9) return ENEMY_APPEAR_SCENE;
+    if(currentTime < 28.2)return SCOPE_EXPLOSION_SCENE;
+    return ESCAPE_SCENE;
     
     // return END_SCENE;
 }

@@ -17,6 +17,7 @@ enum SCENE_MODE{
     EXTRACTION_SCENE,
     CHANGE_CRYSTAL,
     ENEMY_APPEAR_SCENE,
+    SCOPE_EXPLOSION_SCENE,
     ESCAPE_SCENE,
     END_SCENE
 }; 
@@ -51,3 +52,6 @@ Transform updateClawAngle1(float currentTime);
 Transform updateClawAngle2(float currentTime);
 Transform updateClawAngle3(float currentTime);
 Transform updateBullet1(float currentTime);
+Transform updateBullet2(float currentTime);
+Transform updateBullet3(float currentTime);
+Transform updateExplosion(float currentTime);

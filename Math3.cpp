@@ -355,7 +355,14 @@ int main()
     GLint clawOpenLoc = glGetUniformLocation(Imageprogram.ID, "claw_open");
 
     GLint Bullet1Loc = glGetUniformLocation(Imageprogram.ID, "bullet_1");
+    GLint Bullet2Loc = glGetUniformLocation(Imageprogram.ID, "bullet_2");
+    GLint Bullet3PositionLoc = glGetUniformLocation(Imageprogram.ID, "bullet_3_position");
+    GLint Bullet3RotationLoc = glGetUniformLocation(Imageprogram.ID, "bullet_3_rotation");
+    GLint Bullet3ScaleLoc = glGetUniformLocation(Imageprogram.ID, "bullet_3_scale");
 
+    GLint ExplosionLoc = glGetUniformLocation(Imageprogram.ID, "explosion");
+    
+    
     // --------------------------------------------------------
     // VERTEX ARRAY / BUFFERS
     // --------------------------------------------------------
@@ -468,7 +475,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime())+22;
+            static_cast<float>(glfwGetTime())+25;
 
         // Input
         processInput(
@@ -560,7 +567,13 @@ int main()
 
             glUniform1i(SceneModeLoc, updateSceneMode(currentTime));
             glUniform1f(Bullet1Loc, updateBullet1(currentTime).scale);
+            glUniform1f(Bullet2Loc, updateBullet2(currentTime).scale);
 
+            glUniform3fv(Bullet3PositionLoc,1, glm::value_ptr(updateBullet3(currentTime).position));
+            glUniformMatrix4fv( Bullet3RotationLoc,1,GL_FALSE,glm::value_ptr(updateBullet3(currentTime).rotation) );
+            glUniform1f(Bullet3ScaleLoc,updateBullet3(currentTime).scale);
+
+            glUniform1f(ExplosionLoc,updateExplosion(currentTime).scale);
 
 
 
