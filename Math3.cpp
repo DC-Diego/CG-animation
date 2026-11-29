@@ -354,6 +354,7 @@ int main()
     GLint claw3Loc = glGetUniformLocation(Imageprogram.ID, "claw_angle3");
     GLint clawOpenLoc = glGetUniformLocation(Imageprogram.ID, "claw_open");
 
+    GLint Bullet1Loc = glGetUniformLocation(Imageprogram.ID, "bullet_1");
 
     // --------------------------------------------------------
     // VERTEX ARRAY / BUFFERS
@@ -467,7 +468,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime())+18;
+            static_cast<float>(glfwGetTime())+22;
 
         // Input
         processInput(
@@ -558,6 +559,7 @@ int main()
 
 
             glUniform1i(SceneModeLoc, updateSceneMode(currentTime));
+            glUniform1f(Bullet1Loc, updateBullet1(currentTime).scale);
 
 
 

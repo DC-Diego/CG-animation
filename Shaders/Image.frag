@@ -48,6 +48,7 @@ uniform vec3 claw_angle3;
 uniform float claw_open;
 
 uniform int SCENE_MODE;
+uniform float bullet_1;
 
 
 
@@ -143,9 +144,6 @@ mat4 rotZ (in float angle)
   //  mat4 scopeRotation = rotY(0);
 
 // ENEMY PROPS:
-    // vec3 enemy_position = vec3(-4,0,5);
-    // mat4 enemy_rotation = rotY(0);
-    // float enemy_scale = 0.4;
 
 // Tarefa
 
@@ -758,7 +756,7 @@ Surface Bullet(vec3 p, vec3 position, float scale, mat4 t){
     return Surface(roundConeDist2(
             p, vec3(0,0,.0),
             vec3(0,0.0,1),
-            0.01,0.05
+            0.05  ,0.01
         )*scale,
         vec3(1,0,0), 1, 0.0, 2.0
     );
@@ -822,6 +820,11 @@ Surface Enemy(vec3 p, vec3 position, mat4 t, float scale){
     Surface gunLeft = Gun(p, position + vec3(-1.6,-0.8,-2.7), 0.6);
     Surface gunRight = Gun(p, position + vec3(1.6,-0.8,-2.7), 0.6);
 
+    Surface bulletL1 = Bullet(p, position + vec3(-1.6,-0.8,-2.7) - vec3(0,0,1)*bullet_1 ,1,rotX(0));
+    Surface bulletR1 = Bullet(p, position + vec3(1.6,-0.8,-2.7) - vec3(0,0,1)*bullet_1 ,1,rotX(0));
+
+
+
     Surface gunLeftConnection = Surface(
         boxDist(p-position-vec3(-1.6,-0.6,-2), vec3(0.1,0.3,0.1)),
         vec3(0.2), 0.2, 0.5, 1.0
@@ -838,7 +841,8 @@ Surface Enemy(vec3 p, vec3 position, mat4 t, float scale){
     hull = unionS(hull, gunLeft);
     hull = unionS(hull, gunRight);
 
-
+    hull = unionS(hull, bulletL1);
+    hull = unionS(hull, bulletR1);
 
     hull = unionS(hull, visor);
     hull.d *= scale;
@@ -1240,9 +1244,10 @@ Surface getDist(vec3 p)
             d = unionS(ENEMY_BOUND_SPHERE,d);
         }
     }
-
-//    Surface bullet = Bullet(p, vec3(0,0,3),1,rotX(30*iTime));
-   
+// opTransf(p-vec3(0,0,-1.7), rotX(90))
+//    Surface bullet = Bullet(p, vec3(65, 10, 95)+vec3(2,-0.3,-1.6),1,enemy_rotation);
+//    Surface bullet = Bullet(p, vec3(65, 10, 95)+opTransf(vec3(0,0,-1.7), rotX(90)),1,enemy_rotation);
+//    d = unionS(bullet,d);
    
     return d;
 }
