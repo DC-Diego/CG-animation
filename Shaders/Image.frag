@@ -1274,19 +1274,20 @@ Surface getDist(vec3 p)
         if( ENEMY_BOUND_SPHERE.d  <= (BOUND_MARGIN)){
             Surface enemy = Enemy(p, enemy_position, enemy_rotation, enemy_scale);
 
+            if(SCENE_MODE < MISSILE_SHOT_SCENE){
+                vec3 leftMissileOffset  = vec3(-0.6, -0.8, -3.5)*enemy_scale;
+                vec3 rightMissileOffset = vec3( 0.6, -0.8, -3.5)*enemy_scale;
 
-            vec3 leftMissileOffset  = vec3(-0.6, -0.8, -3.5)*enemy_scale;
-            vec3 rightMissileOffset = vec3( 0.6, -0.8, -3.5)*enemy_scale;
+                // World positions relative to enemy
+                vec3 leftMissilePosition = enemy_position + opTransf(leftMissileOffset, enemy_rotation);
+                vec3 rightMissilePosition = enemy_position + opTransf(rightMissileOffset, enemy_rotation);
 
-            // World positions relative to enemy
-            vec3 leftMissilePosition = enemy_position + opTransf(leftMissileOffset, enemy_rotation);
-            vec3 rightMissilePosition = enemy_position + opTransf(rightMissileOffset, enemy_rotation);
-
-            // Attached missiles
-            Surface missile1 = Missile(p, leftMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
-            Surface missile2 = Missile(p, rightMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
-            d = unionS(d, missile1);
-            d = unionS(d, missile2);
+                // Attached missiles
+                Surface missile1 = Missile(p, leftMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
+                Surface missile2 = Missile(p, rightMissilePosition, 0.2, 0.6*enemy_scale, enemy_rotation);
+                d = unionS(d, missile1);
+                d = unionS(d, missile2);
+            }
 
             d = unionS(d, enemy);
         }else{
@@ -1298,6 +1299,55 @@ Surface getDist(vec3 p)
 //    Surface bullet = Bullet(p, vec3(65, 10, 95)+opTransf(vec3(0,0,-1.7), rotX(90)),1,enemy_rotation);
 //    d = unionS(bullet,d);
    
+
+    if(SCENE_MODE >= ESCAPE_SCENE){
+        // xyz = position, w = radius
+        vec4 field[14] = vec4[](
+            vec4(22.1,  7.1, 37.1, 0.70),
+            vec4( 8.5,  3.2, 36.1, 1.10),
+            vec4(24.2,  1.7, 28.4, 1.60),
+            vec4(12.8,  9.8, 28.0, 0.90),
+            vec4(19.7,  0.8, 22.3, 1.30),
+            vec4(19.1,  7.9, 15.2, 1.80),
+            vec4( 0.5,  0.0, 14.4, 1.50),
+            vec4(22.4,  9.0,  7.2, 2.20),
+            vec4(12.3, -1.0,  3.4, 1.00),
+            vec4( 2.6,  8.1,  1.6, 2.50),
+            vec4(14.9,  2.2, -7.4, 2.00),
+            vec4(14.7,  5.0, 29.5, 0.90),   // near the center line, forces a dodge
+            vec4(20.8,  3.1, 40.4, 0.40),   // close debris
+            vec4(11.4,  5.8, 41.6, 0.35)    // close debris
+        );
+
+        vec3 palette[4] = vec3[](
+            vec3(0.32, 0.33, 0.35),
+            vec3(0.38, 0.34, 0.29),
+            vec3(0.12, 0.12, 0.13),
+            vec3(0.34, 0.29, 0.38)
+        );
+
+        for(int i = 0; i < 14; i++){
+            vec3  c = field[i].xyz;
+            float r = field[i].w;
+
+            // cheap bound first, so the rotation math only runs near the rock
+            float bd = sphereDist(p, c, 1.2*r);
+            if(bd > BOUND_MARGIN){
+                d = unionS(d, Surface(bd, vec3(0), 0, 0, 0));
+                continue;
+            }
+
+            float seed = float(i);
+            mat4 rot = rotY(40.0*seed + iTime*(2.0 + mod(seed, 3.0))) *
+                    rotX(25.0*seed - iTime*1.5);
+
+            d = unionS(d, simpleAsteroid(p, c, r, rot, palette[i % 4]));
+        }
+    }
+
+
+
+
     return d;
 }
 
