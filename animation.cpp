@@ -515,17 +515,26 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
 
 const static std::vector<Keyframe> CLAW1_KEYFRAMES = {
     { glm::vec3(70,90,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
-    { glm::vec3(0,90,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
+    { glm::vec3(0,105,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
+    { glm::vec3(0,105,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),21, LINEAR, true},
+    { glm::vec3(0,105,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),21.5, LINEAR, true},
+    { glm::vec3(70,90,0),glm::vec3(0), 1,glm::vec3(0),glm::vec3(0),22, LINEAR, true},
 
 };
 const static std::vector<Keyframe> CLAW2_KEYFRAMES = {
     { glm::vec3(0,0,140), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
     { glm::vec3(0,0,50), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
+    { glm::vec3(0,0,50), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),21, LINEAR, true},
+    { glm::vec3(0,0,50), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),21.5, LINEAR, true},
+    { glm::vec3(0,0,140), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),22, LINEAR, true},
 
 };
 const static std::vector<Keyframe> CLAW3_KEYFRAMES = {
-    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0.0,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
-    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0.0,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
+    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0,glm::vec3(0),glm::vec3(0),19.5, LINEAR, true},
+    { glm::vec3(50,65,0), glm::vec3(0,0,0) ,1,glm::vec3(0),glm::vec3(0),20.5, LINEAR, true},
+    { glm::vec3(50,65,0), glm::vec3(0,0,0) ,0.2,glm::vec3(0),glm::vec3(0),21, LINEAR, true},
+    { glm::vec3(50,65,0), glm::vec3(0,0,0) ,0.2,glm::vec3(0),glm::vec3(0),21.5, LINEAR, true},
+    { glm::vec3(20,90,0), glm::vec3(0,0,0) ,0.2,glm::vec3(0),glm::vec3(0),22, LINEAR, true},
 
 };
 
@@ -610,7 +619,8 @@ Transform updateClawAngle3(float currentTime){
 int updateSceneMode(float currentTime){
     if(currentTime < 7.0) return AMBIENT_SCENE;
     if(currentTime < 19.5) return PROTAGONIST_ARRIVE_SCENE;
-    return EXTRACTION_SCENE;
+    if(currentTime < 21) return EXTRACTION_SCENE;
+    return CHANGE_CRYSTAL;
     
     // return END_SCENE;
 }

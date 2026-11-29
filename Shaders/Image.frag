@@ -926,12 +926,12 @@ Surface miningClaw(vec3 p, vec3 position, float s, mat4 t, mat4 angle1, mat4 ang
     claw = unionS(claw, downClaw);
 
 
-    if(SCENE_MODE > CHANGE_CRYSTAL*0){
+    if(SCENE_MODE >= CHANGE_CRYSTAL){
         Surface cryst = crystalRock(
             PIVOT_3,                
             vec3(0, -2.4, 1),        
             vec3(0.16,0.48,0.84),
-            crystal_scale*2.5,           
+            crystal_scale*2.2,           
             rotX(90)                  
         );
         claw = unionS(claw, cryst);
@@ -1184,7 +1184,7 @@ Surface getDist(vec3 p)
         // vec3 ast = vec3(25,0,60);
         Surface mainAst = MainAsteroid(p, mainAsteroid_position, mainAsteroid_scale, mainAsteroid_rotation);
 
-        if(SCENE_MODE <= CHANGE_CRYSTAL){
+        if(SCENE_MODE < CHANGE_CRYSTAL){
 
             Surface AST_CRYSTAL = crystalRock(p , mainAsteroid_position+ opTransf(vec3(0,0.65,-0.45), mainAsteroid_rotation)*mainAsteroid_scale, vec3(0.16,0.48,0.84) ,crystal_scale, mainAsteroid_rotation*rotX(-35));
             mainAst = unionS(AST_CRYSTAL, mainAst);
