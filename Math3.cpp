@@ -463,7 +463,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime());
+            static_cast<float>(glfwGetTime())+15;
 
         // Input
         processInput(
@@ -499,6 +499,7 @@ int main()
                 resolution
             );
 
+
             Imageprogram.setFloat(
                 "iTime",
                 currentTime
@@ -510,8 +511,8 @@ int main()
             );
 
             Transform spaceship = updateSpaceship(currentTime);
-            Transform enemy = updateEnemy( fmod(currentTime, 5.0f));
-            Transform mainAsteroid = updateMainAsteroid( fmod(currentTime/10, 30.0f));
+            Transform enemy = updateEnemy( currentTime);
+            Transform mainAsteroid = updateMainAsteroid( currentTime);
             Transform scope = updateScope( currentTime);
             Transform camera = updateCamera( currentTime);
             Transform cameraT = updateCameraTarget( currentTime);
