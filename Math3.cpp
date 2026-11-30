@@ -483,7 +483,7 @@ int main()
     while (!glfwWindowShouldClose(window))
     {
         const float currentTime =
-            static_cast<float>(glfwGetTime())+32*0;
+            static_cast<float>(glfwGetTime())+33;
 
         // Input
         processInput(
