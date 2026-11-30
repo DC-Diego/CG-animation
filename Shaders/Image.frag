@@ -65,13 +65,6 @@ uniform mat4 missileR_rotation;
 uniform float missileR_scale;
 
 
-
-
-
-//  vec3 enemy_position = vec3(-4,0,5);
-//     mat4 enemy_rotation = rotY(0);
-//     float enemy_scale = 0.4;
-
 #define DEBUGMODE true
 
 #define AMBIENT_SCENE 0
@@ -697,28 +690,24 @@ Surface Missile(vec3 p, vec3 missilePosition, float radius, float s, mat4 t)
 
     if(bound > BOUND_MARGIN) return Surface(bound, vec3(0), 0.0, 0.0, 0.0);
 
-    // Warhead
     Surface warhead = Surface(
         roundConeDist2(q - vec3(0,1.2,0),vec3(0,0.4,0),vec3(0,0,0), radius*0.82,radius) * s,
-        vec3(0.9,0,0), 0.1,1,1
+        vec3(0.9,0,0), 0.1,1,0.5
     );
 
-    // Main body
     Surface missileBody = Surface(
         cylinderVerticalDist(q, vec2(radius,1.2)) * s,
-        vec3(0.65), 0.1,1,1
+        vec3(0.65), 0.1,1,0.7
     );
 
-    // Rear section
     Surface missileDown = Surface(
         cylinderVerticalDist(
             q + vec3(0,1.2,0),
             vec2(radius+0.015,0.2)
         ) * s,
-        vec3(0.15), 0.1,1,1
+        vec3(0.15), 0.1,1,0.6
     );
 
-    // Turbine
     Surface turbine = Surface(
         roundConeDist2(
             q + vec3(0,1.8,0),
@@ -727,7 +716,7 @@ Surface Missile(vec3 p, vec3 missilePosition, float radius, float s, mat4 t)
             radius*0.6,
             radius
         ) * s,
-        vec3(0.2), 0.1,1,1
+        vec3(0.2), 0.1,1,0.8
     );
 
     Surface turbineCut = Surface(
@@ -735,7 +724,7 @@ Surface Missile(vec3 p, vec3 missilePosition, float radius, float s, mat4 t)
             q + vec3(0,2,0),
             vec2(radius*1.2,0.2)
         ) * s,
-        vec3(0.2), 0.1,1,1
+        vec3(0.2), 0.1,1,0.8
     );
 
     turbine = subtractionS(turbine, turbineCut);
@@ -753,7 +742,7 @@ Surface Gun(vec3 p, vec3 position, float s)
     // Barrel
     Surface barrel = Surface(
         cylinderVerticalDist(opTransf(p-vec3(0,0,-0.8), rotX(90)),vec2(0.16, 0.9)),
-        vec3(0.18), 0.2, 0.8, 2.0);
+        vec3(0.18), 0.2, 0.8, 0.7);
 
     Surface body = Surface(
         roundConeDist2(p-vec3(0,0,0.2),vec3(0.0,0.0,0.0),vec3(00,0.0,1),0.2,0.4),
@@ -761,7 +750,7 @@ Surface Gun(vec3 p, vec3 position, float s)
     );
 
     Surface shooter = Surface(
-        cylinderVerticalDist(opTransf(p-vec3(0,0,-1.7), rotX(90)), vec2(0.21,0.12)),vec3(0.08), 0.2, 0.5, 5.0);
+        cylinderVerticalDist(opTransf(p-vec3(0,0,-1.7), rotX(90)), vec2(0.21,0.12)),vec3(0.08), 0.2, 0.5, 0.8);
 
     Surface gun = unionS(unionS(body, barrel), shooter);
 
@@ -776,47 +765,47 @@ Surface Bullet(vec3 p, vec3 position, float scale, mat4 t){
             vec3(0,0.0,1),
             0.05  ,0.01
         )*scale,
-        vec3(1,0,0), 1, 0.0, 2.0
+        vec3(1,0,0), 1, 0.0, 0.0
     );
 }
 
 Surface Enemy(vec3 p, vec3 position, mat4 t, float scale){
     // RED: vec3(0.93,0.0,0.19)
     p = opTransf(p - position, inverse(t)) / scale + position;
-    Surface hull = Surface( cylinderVerticalDist( opTransf(p-position-vec3(0,0.4,-0.8),rotX(90))  , vec2(1.2,1.6)), vec3(0.2), 0.2, 0.8, 1);    
+    Surface hull = Surface( cylinderVerticalDist( opTransf(p-position-vec3(0,0.4,-0.8),rotX(90))  , vec2(1.2,1.6)), vec3(0.2), 0.2, 0.8, 0.6);    
 
-    Surface detail = Surface(  torusDist(p-position-vec3(0,0,-3), vec2(1.8,0.4)), vec3(0.2),0.5,0.5,100);
+    Surface detail = Surface(  torusDist(p-position-vec3(0,0,-3), vec2(1.8,0.4)), vec3(0.2),0.5,0.5,0.8);
 
     Surface truncator = Surface( sphereDist(p,position+vec3(0,0.6,-5.0), 1.75), vec3(0.2), 0.5,0.5,0  );
 
 
-    Surface visor = Surface(  sphereDist(p,position+vec3(0,0,-2.75), 1.5), vec3(0,0,1), 0.2,1,5  );
-    Surface base = subtractionS(Surface(cylinderVerticalDist(p-position-vec3(0,-0.3,-3), vec2(1.6,0.2)), vec3(0.93, 0,0.19), 0.2,1,1 ), detail);
+    Surface visor = Surface(  sphereDist(p,position+vec3(0,0,-2.75), 1.5), vec3(0,0,1), 0.2,1,1  );
+    Surface base = subtractionS(Surface(cylinderVerticalDist(p-position-vec3(0,-0.3,-3), vec2(1.6,0.2)), vec3(0.93, 0,0.19), 0.2,1,0.6 ), detail);
     base.color = vec3(0.93, 0,0.19);
     visor = subtractionS(visor,  Surface(boxDist(p-position-vec3(0,-1.2,-3), vec3(2,1,2)), vec3(0), 1,1,1 )  );
-    detail.Ks = 1;
+    detail.Ks = 0.8;
     detail = subtractionS(detail, truncator        );
     visor = unionS(visor, base);
-    Surface cabin = subtractionS(subtractionS(Surface(sphereDist(p,position+vec3(0,0,-2.75), 1.7), vec3(0.15), 0.2, 0.8, 1  ),  Surface(boxDist(p-position-vec3(0,-1.2,-3), vec3(2,1,2)), vec3(0.15), 0.2, 0.8, 1)), Surface(boxDist(p-position-vec3(0,0,-4.5), vec3(2,2,2)), vec3(0.15), 0.2, 0.8, 1));
+    Surface cabin = subtractionS(subtractionS(Surface(sphereDist(p,position+vec3(0,0,-2.75), 1.7), vec3(0.15), 0.2, 0.8, 0.6  ),  Surface(boxDist(p-position-vec3(0,-1.2,-3), vec3(2,1,2)), vec3(0.15), 0.2, 0.8, 0.6)), Surface(boxDist(p-position-vec3(0,0,-4.5), vec3(2,2,2)), vec3(0.15), 0.2, 0.8, 0.6));
     //visor =  unionS(visor, cabin);
 
     hull = smoothUnionS(hull, cabin, 0.2);
     hull =  smoothUnionS(hull, detail, 0.5);
 
-    Surface turbineBack = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(0,0.4,1),rotX(90)) , vec2(0.9,1)), vec3(0.2), 0.2, 0.5, 0.9 );
+    Surface turbineBack = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(0,0.4,1),rotX(90)) , vec2(0.9,1)), vec3(0.2), 0.2, 0.5, 0.6 );
     Surface turbineFireBack = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(0,0.4,2),rotX(90)) , vec2(0.5,0.5)), vec3(1,0.31,0.09), 1, 0, 10 );
-    Surface turbineBackDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(0,0.4,1),rotX(90)) , vec2(1.1,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.9 );
+    Surface turbineBackDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(0,0.4,1),rotX(90)) , vec2(1.1,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.6 );
     
-    Surface turbineLeft = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(2,-1.5,1.5),rotX(90)) , vec2(0.4,1)), vec3(0.2), 0.2, 0.5, 0.9 );
+    Surface turbineLeft = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(2,-1.5,1.5),rotX(90)) , vec2(0.4,1)), vec3(0.2), 0.2, 0.5, 0.6 );
     Surface turbineFireLeft = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(2,-1.5,2.5),rotX(90)) , vec2(0.2,0.5)), vec3(1,0.31,0.09), 1, 0, 10 );
-    Surface turbineLeftDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(2,-1.5,1.5),rotX(90)) , vec2(0.5,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.9 );
+    Surface turbineLeftDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(2,-1.5,1.5),rotX(90)) , vec2(0.5,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.6 );
 
-    Surface turbineRight = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(-2,-1.5,1.5),rotX(90)) , vec2(0.4,1)), vec3(0.2), 0.2, 0.5, 0.9 );
+    Surface turbineRight = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(-2,-1.5,1.5),rotX(90)) , vec2(0.4,1)), vec3(0.2), 0.2, 0.5, 0.6 );
     Surface turbineFireRight = Surface(   cylinderVerticalDist(  opTransf(p-position  -vec3(-2,-1.5,2.5),rotX(90)) , vec2(0.2,0.5)), vec3(1,0.31,0.09), 1, 0, 10 );
-    Surface turbineRightDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(-2,-1.5,1.5),rotX(90)) , vec2(0.5,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.9 );
+    Surface turbineRightDetail = Surface(   cylinderVerticalDist(  opTransf(p-position-vec3(-2,-1.5,1.5),rotX(90)) , vec2(0.5,0.65)),vec3(0.93,0.0,0.19), 0.2, 0.5, 0.6 );
 
-    Surface rightConnection = Surface(  roundConeDist2(p-position-vec3(2,-1.5,0.5), vec3(0.0), vec3(-2,2.2,-1), 0.4,0.4 ), vec3(0.2), 0.2, 0.5, 1  );
-    Surface leftConnection = Surface(  roundConeDist2(p-position-vec3(-2,-1.5,0.5), vec3(0.0), vec3(2,2.2,-1), 0.4,0.4 ), vec3(0.2), 0.2, 0.5, 1  );
+    Surface rightConnection = Surface(  roundConeDist2(p-position-vec3(2,-1.5,0.5), vec3(0.0), vec3(-2,2.2,-1), 0.4,0.4 ), vec3(0.2), 0.2, 0.5, 0.6  );
+    Surface leftConnection = Surface(  roundConeDist2(p-position-vec3(-2,-1.5,0.5), vec3(0.0), vec3(2,2.2,-1), 0.4,0.4 ), vec3(0.2), 0.2, 0.5, 0.6  );
 
 
     turbineLeft = unionS(turbineLeft, leftConnection);
@@ -845,12 +834,12 @@ Surface Enemy(vec3 p, vec3 position, mat4 t, float scale){
 
     Surface gunLeftConnection = Surface(
         boxDist(p-position-vec3(-1.6,-0.6,-2), vec3(0.1,0.3,0.1)),
-        vec3(0.2), 0.2, 0.5, 1.0
+        vec3(0.2), 0.2, 0.5, 0.6
     );
 
     Surface gunRightConnection = Surface(
         boxDist(p-position-vec3(1.6,-0.6,-2), vec3(0.1,0.3,0.1)),
-        vec3(0.2), 0.2, 0.5, 1.0
+        vec3(0.2), 0.2, 0.5, 0.6
     );
 
     hull = smoothUnionS(hull, gunLeftConnection, 0.02);
@@ -882,7 +871,7 @@ Surface getScope(vec3 p, vec3 position, mat4 t, mat4 scopeRot){
 
     Surface tubeDetail = Surface( cylinderVerticalDist(  opTransf(q-position-vec3(0,2.2,-1.3),rotX(90)) , vec2(0.22,0.15)),spaceship_color, 0.2, 0.5, 0.9 );
     Surface tubeDetail2 = Surface(   cylinderVerticalDist(  opTransf(q-position-vec3(0,2.2,0.7),rotX(90)) , vec2(0.22,0.15)),spaceship_color, 0.2, 0.5, 0.9 );
-    Surface view = Surface( sphereDist( q,position+vec3(0,2.2,-1.4),0.2), vec3(0,0,0.1), 0.0,0.25,2);
+    Surface view = Surface( sphereDist( q,position+vec3(0,2.2,-1.4),0.2), vec3(0,0,0.1), 0.0,0.25,1);
 
     mainTube = unionS(mainTube, unionS(tubeDetail, tubeDetail2));
     mainTube = unionS(mainTube, view);
@@ -989,7 +978,7 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
      Surface glass = Surface(
         pyramidDist(   opTransf((p-position +vec3(0,-0.4,4))/2, rotX(90)), 2.5)*2,
         vec3(0,0.8,1),
-        0.2,0.5,5
+        0.2,0.5,1
     );
 
     glass = subtractionS(glass, Surface(boxDist(p-position+vec3(0,0,11), vec3(1,1,3)), vec3(0,0.8,1), 0.2,0.5,5));
@@ -1056,7 +1045,7 @@ Surface Spaceship(vec3 p, vec3 position, mat4 t, mat4 scopeRotation, float s){
     if(SCENE_MODE <  ESCAPE_SCENE){
         Surface scope = getScope(p, position, rotX(0), scopeRotation);
         if(SCENE_MODE == SCOPE_EXPLOSION_SCENE){
-            Surface explosionB = Surface(sphereDist(p,position+vec3(0,2,0), explosion*1), vec3(1,0.5,0),1,0,1);
+            Surface explosionB = Surface(sphereDist(p,position+vec3(0,2,0), explosion*1), vec3(1,0.5,0),1,0.5,0);
             hull = unionS(hull, explosionB);
         }
         hull = unionS(hull, scope);
@@ -1094,26 +1083,26 @@ Surface simpleAsteroid(vec3 p, vec3 position, float r, mat4 t, vec3 rockColor) {
 
     Surface body = Surface(
         ellipsoidDist(q, r * vec3(1.0, 0.78, 0.9)),
-        rockColor, 0.8, 0.4, 0.2
+        rockColor, 0.8, 0.4, 0.0
     );
 
     // Rock formations
     Surface d1 = Surface(
         ellipsoidDist(q-r*vec3(0.55,0.35,0.1),
         r*vec3(0.48,0.45,0.55)),
-        rockColor, 0.8, 0.4, 0.2
+        rockColor, 0.8, 0.4, 0.0
     );
 
     Surface d2 = Surface(
         ellipsoidDist(q-r*vec3(-0.45,-0.3,0.5),
         r*vec3(0.4,0.55,0.38)),
-        rockColor, 0.8, 0.4, 0.2
+        rockColor, 0.8, 0.4, 0.0
     );
 
     Surface d3 = Surface(
         ellipsoidDist(q-r*vec3(-0.2,0.4,-0.55),
         r*vec3(0.35,0.3,0.4)),
-        rockColor, 0.8, 0.4, 0.2
+        rockColor, 0.8, 0.4, 0.0
     );
 
     body = smoothUnionS(body,d1,0.2*r);
@@ -1141,7 +1130,7 @@ Surface simpleAsteroid(vec3 p, vec3 position, float r, mat4 t, vec3 rockColor) {
 
         Surface crater = Surface(
             sphereDist(q, cp, craterRadius),
-            rockColor, 0.8, 0.4, 0.2
+            rockColor, 0.8, 0.4, 0.0
         );
 
         body = smoothSubtractionS(body, crater, 0.35*r);
@@ -1203,10 +1192,10 @@ Surface getDist(vec3 p)
     //  d = unionS(asteroid, unionS(asteroid2, unionS(asteroid3, unionS(asteroid4, asteroid5))));
 
 
-        Surface planet = Surface(sphereDist(p, planetPosition, 2*planetScale),planetTexture(toPlanetUV(rotatedToPlanet)), 0.15, 0.7, 0.15);
+        Surface planet = Surface(sphereDist(p, planetPosition, 2*planetScale),planetTexture(toPlanetUV(rotatedToPlanet)), 0.15, 0.7, 0.05);
 
-        Surface outerRing = Surface(cylinderVerticalDist(pl,vec2(6,0.01)*planetScale),ringColor,0.15,0.7, 0.15);
-        Surface innerRing = Surface(cylinderVerticalDist(pl,vec2(4,0.3)*planetScale),ringColor, 0.15,0.7, 0.15);
+        Surface outerRing = Surface(cylinderVerticalDist(pl,vec2(6,0.01)*planetScale),ringColor,0.15,0.7, 0.3);
+        Surface innerRing = Surface(cylinderVerticalDist(pl,vec2(4,0.3)*planetScale),ringColor, 0.15,0.7, 0.3);
         Surface rings = subtractionS(outerRing, innerRing);
 
 
@@ -1294,8 +1283,8 @@ Surface getDist(vec3 p)
     }
 
     if(SCENE_MODE == SECOND_EXPLOSION_SCENE){
-        Surface explosion2 = Surface(sphereDist(p, enemy_position, explosion), vec3(1,0.5,0),1,0.5,1);
-        Surface explosion2_ring = Surface(torusDist(p-enemy_position, vec2(explosion*1.5, 0.5 )), vec3(1,0.5,0),1,0.2,1);
+        Surface explosion2 = Surface(sphereDist(p, enemy_position, explosion), vec3(1,0.5,0),1,0.5,0);
+        Surface explosion2_ring = Surface(torusDist(p-enemy_position, vec2(explosion*1.5, 0.5 )), vec3(1,0.5,0),1,0.2,0);
         d = unionS(d, explosion2);
         d = unionS(d, explosion2_ring);
 
@@ -1304,29 +1293,13 @@ Surface getDist(vec3 p)
 
 
 
-// opTransf(p-vec3(0,0,-1.7), rotX(90))
-//    Surface bullet = Bullet(p, vec3(65, 10, 95)+vec3(2,-0.3,-1.6),1,enemy_rotation);
-//    Surface bullet = Bullet(p, vec3(65, 10, 95)+opTransf(vec3(0,0,-1.7), rotX(90)),1,enemy_rotation);
-//    d = unionS(bullet,d);
-   
-
     if(SCENE_MODE >= ESCAPE_SCENE && SCENE_MODE < END_SCENE){
-        // xyz = position, w = radius
         vec4 field[5] = vec4[](
             vec4(5,  4, 20, 2.20),
             vec4( 25,  3.2, 19.1, 1.90),
             vec4(29.2,  6.7, 28.4, 1.60),
             vec4(19.7,  8.8, 22.3, 1.30),
             vec4(2.8,  9.8, 28.0, 0.90)
-        //     vec4(19.1,  7.9, 15.2, 1.80),
-        //     vec4( 0.5,  0.0, 14.4, 1.50),
-        //     vec4(22.4,  9.0,  7.2, 2.20),
-        //     vec4(12.3, -1.0,  3.4, 1.00),
-        //     vec4( 2.6,  8.1,  1.6, 2.50),
-        //     vec4(14.9,  2.2, -7.4, 2.00),
-        //     vec4(14.7,  5.0, 29.5, 0.90),   // near the center line, forces a dodge
-        //     vec4(20.8,  3.1, 40.4, 0.40),   // close debris
-        //     vec4(11.4,  5.8, 41.6, 0.35)    // close debris
         );
 
         vec3 palette[4] = vec3[](
@@ -1340,16 +1313,13 @@ Surface getDist(vec3 p)
             vec3  c = field[i].xyz;
             float r = field[i].w;
 
-            // cheap bound first, so the rotation math only runs near the rock
             float bd = sphereDist(p, c, 1.2*r);
             if(bd > BOUND_MARGIN){
                 d = unionS(d, Surface(bd, vec3(0), 0, 0, 0));
                 continue;
             }
 
-            float seed = float(i);
-            mat4 rot = rotY(40.0*seed + iTime*(2.0 + mod(seed, 3.0))) *
-                    rotX(25.0*seed - iTime*1.5);
+            mat4 rot = rotY(iTime*2.0) *rotX(iTime*1.5);
 
             d = unionS(d, simpleAsteroid(p, c, r, rot, palette[i % 4]));
         }
@@ -1414,13 +1384,13 @@ vec3  getLight(vec3 p,vec3 CamPos, Surface s) {
 
     float cameraDistance = length(p-CamPos);
 
-    if(cameraDistance <= 15.0 && !DEBUGMODE){
-        // Specular:
-        vec3 eye = normalize(CamPos-p);
-        vec3 R = reflect(-l,n);
+    // Specular:
+    vec3 eye = normalize(CamPos-p);
+    vec3 R = reflect(-l,n);
 
-        float phi = max(dot(eye,R),0.0);
-        col += s.Ks*lightColor*pow(phi,5.0);
+    float phi = max(dot(eye,R),0.0);
+    col += s.Ks*lightColor*pow(phi,5.0);
+    if(cameraDistance <= 15.0 && !DEBUGMODE){
 
         // Shadow ray
         
