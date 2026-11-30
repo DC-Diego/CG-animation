@@ -408,6 +408,22 @@ static const std::vector<Keyframe> SP_KEYFRAMES = {
         glm::vec3(30, 4, 30), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(20, 5, 44), 41.0f, LINEAR,false
     },{
         glm::vec3(0, 4, 44), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 42.5f, LINEAR,false
+    },{
+        glm::vec3(0, 4, 44), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 43.0f, LINEAR,false
+    },{
+        glm::vec3(20, 5, 40), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 43.0f, LINEAR,true
+    },{
+        glm::vec3(7.5, 5, 60), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 44.25f, LINEAR,false
+    },{
+        glm::vec3(5, 20, 64), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 45.0f, LINEAR,true
+    },{
+        glm::vec3(5, 20, 64), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 2, 50), 47.0f, LINEAR,false
+    },{
+        glm::vec3(5, 1, 15), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0), glm::vec3(5, 0, 20), 51.0f,LINEAR,true
+    },{
+        glm::vec3(5, 1, 1), glm::vec3(0, 0, 360), SPACESHIP_BASE_SCALE, glm::vec3(0), glm::vec3(5, 0, 20), 52.0f,LINEAR,true
+    },{
+        glm::vec3(5, 0, -10), glm::vec3(0, 0, 360), SPACESHIP_BASE_SCALE, glm::vec3(0), glm::vec3(10, 1, 20), 53.0f,EASE_OUT,false
     }
 };//     glm::vec3(10, 5, 7)  //glm::vec3(19, 4.5, 46)
 
@@ -433,7 +449,9 @@ static const std::vector<Keyframe> ENEMY_KEYFRAMES = {
     }, {
         glm::vec3(15, 5, 48), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),35.5,LINEAR,true
     },{
-        glm::vec3(5, 5, 64), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),43.0,LINEAR,true
+        glm::vec3(-5, 5, 80), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),43.0,LINEAR,true
+    },{
+        glm::vec3(5, 5, 64), glm::vec3(0,0,0), ENEMY_BASE_SCALE, glm::vec3(5,0,-8), glm::vec3(5,0,8),45.0,LINEAR,true
     },
 };
 
@@ -457,6 +475,14 @@ static const std::vector<Keyframe> MISSILE_LEFT_KEYFRAMES = {
         glm::vec3(29, 4, 30), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(14, 5, 45), 41.5f, LINEAR,false
     },{
         glm::vec3(-1, 4, 44), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-11, 3, 20), 43.0f, LINEAR,false
+    },{
+        glm::vec3(19, 5, 40), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-11, 3, 20), 43.0f, LINEAR,false
+    } ,{ //
+        glm::vec3(19, 5, 40), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 43.5f, LINEAR,true
+    },{
+        glm::vec3(6.75, 5, 60), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 44.75f, LINEAR,false
+    },{
+        glm::vec3(5, 5, 64), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 45.0f, LINEAR,false
     }
     
 };
@@ -477,6 +503,14 @@ static const std::vector<Keyframe> MISSILE_RIGHT_KEYFRAMES = {
         glm::vec3(31, 4, 30), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(16, 5, 45), 41.5f, LINEAR,false
     },{
         glm::vec3(1, 4, 44), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-11, 3, 20), 43.0f, LINEAR,false
+    },{
+        glm::vec3(21, 5, 40), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-11, 3, 20), 43.0f, LINEAR,false
+    },{ //
+        glm::vec3(21, 5, 40), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 43.5f, LINEAR,true
+    },{
+        glm::vec3(7.75, 5, 60), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(5, 5, 64), 44.75f, LINEAR,false
+    },{
+        glm::vec3(5, 5, 64), glm::vec3(0, 0, 0), SPACESHIP_BASE_SCALE, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 45.0f, LINEAR,false
     }
 };
 
@@ -484,8 +518,14 @@ static const std::vector<Keyframe> MISSILE_RIGHT_KEYFRAMES = {
 // MAIN ASTEROID KEYFRAMES
 // ============================================================
 
-const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { {glm::vec3(25,0,80),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(25,0,60),  0, LINEAR, true},{glm::vec3(25,0,80),glm::vec3(0,35,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, false},
-    {glm::vec3(45,0,80),glm::vec3(0,45,10),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, false},   };
+const static std::vector<Keyframe> MAIN_ASTEROID_KEYFRAMES = { 
+    {glm::vec3(25,0,80),glm::vec3(0,30,0),4,glm::vec3(1,0,0), glm::vec3(25,0,60),  0, LINEAR, true},
+    {glm::vec3(25,0,80),glm::vec3(0,35,0),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, false},
+    {glm::vec3(45,0,80),glm::vec3(0,45,10),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 17, LINEAR, true}, 
+    {glm::vec3(45,0,80),glm::vec3(0,45,10),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 45, LINEAR, true}, 
+    {glm::vec3(25,0,80),glm::vec3(0,45,10),4, glm::vec3(1,0,0), glm::vec3(1,0,0), 45, LINEAR, true}, 
+    
+      };
 
 // apenas rotacionará, quando ser atingida, será arremessada e escalonada para EPSILON/não será mais renderizada, sua posição equivale ao offset.
 const static std::vector<Keyframe> SCOPE_KEYFRAMES = {
@@ -546,7 +586,15 @@ const static std::vector<Keyframe> CAMERA_KEYFRAMES = {
     },{
         glm::vec3(19, 4.5, 46), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 43.0f, LINEAR, true
     },{
-        glm::vec3(13, 5, 69), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 43.0f, LINEAR, true
+        glm::vec3(13, 6, 69), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 43.0f, LINEAR, true
+    },{
+        glm::vec3(13, 6, 69), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 47.50f, LINEAR, true
+    },{
+        glm::vec3(0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 47.5, LINEAR, true
+    },{
+        glm::vec3(0,3.5-0.5,-5.0), glm::vec3(0),1,glm::vec3(0,0,6), glm::vec3(0), 53.0, LINEAR, true
+    },{
+        glm::vec3(0,3.5-0.5,-5.0), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0), 55.0, EASE_OUT, true
     } //(5, 5, 64)
 };
 const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
@@ -615,7 +663,11 @@ const static std::vector<Keyframe> CAMERA_TARGET_KEYFRAMES = {
     },{
         glm::vec3(16, 4, 14), glm::vec3(0, 0, 0), -3, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 43.0f, LINEAR,true
     },{
-        glm::vec3(5, 5, 64), glm::vec3(0, 0, 0), -3, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 43.0f, LINEAR,true
+        glm::vec3(5, 6, 64), glm::vec3(0, 0, 0), -3, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 43.0f, LINEAR,true
+    },{
+        glm::vec3(5, 6, 64), glm::vec3(0, 0, 0), -3, glm::vec3(0, 0, 0), glm::vec3(-10, 3, 20), 47.50f, LINEAR,true
+    },{
+        glm::vec3(0,0,6), glm::vec3(0),0,glm::vec3(0,0,6), glm::vec3(0), 47.50f, LINEAR, true
     }
 };
 
@@ -665,7 +717,11 @@ const static std::vector<Keyframe> EXPLOSION_KEYFRAMES = {
         glm::vec3(65, 1000, 95), glm::vec3(0),0.01,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 27.9, EASE_IN, true
     },  {
         glm::vec3(65, 10, 95), glm::vec3(0),2,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 28.2, LINEAR, true
-    },
+    },{
+        glm::vec3(65, 1000, 95), glm::vec3(0),0.01,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 44.9, EASE_IN, true
+    },  {
+        glm::vec3(65, 10, 95), glm::vec3(0),10,glm::vec3(0,0,6), glm::vec3(23.5, 2, 55), 45.8, LINEAR, true
+    }, 
 };
 
 
@@ -815,10 +871,11 @@ int updateSceneMode(float currentTime){
     if(currentTime < 21) return EXTRACTION_SCENE;
     if(currentTime < 22.0) return CHANGE_CRYSTAL;
     if(currentTime < 27.9) return ENEMY_APPEAR_SCENE;
-    if(currentTime < 28.2)return SCOPE_EXPLOSION_SCENE;
-    if(currentTime < 33.5)return ESCAPE_SCENE;
-    return MISSILE_SHOT_SCENE;
-    
+    if(currentTime < 28.2) return SCOPE_EXPLOSION_SCENE;
+    if(currentTime < 33.5) return ESCAPE_SCENE;
+    if(currentTime < 45.0) return MISSILE_SHOT_SCENE;
+    if(currentTime < 45.6) return SECOND_EXPLOSION_SCENE;
+    return END_SCENE;
     // return END_SCENE;
 }
 

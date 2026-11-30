@@ -71,7 +71,6 @@ uniform float missileR_scale;
 //  vec3 enemy_position = vec3(-4,0,5);
 //     mat4 enemy_rotation = rotY(0);
 //     float enemy_scale = 0.4;
-#define MAX_KEYFRAMES 50
 
 #define DEBUGMODE true
 
@@ -83,7 +82,8 @@ uniform float missileR_scale;
 #define SCOPE_EXPLOSION_SCENE 5
 #define ESCAPE_SCENE 6
 #define MISSILE_SHOT_SCENE 7
-#define END_SCENE 8
+#define SECOND_EXPLOSION_SCENE 8
+#define END_SCENE 9
 
 // int SCENE_MODE = AMBIENT_SCENE;
 
@@ -1257,9 +1257,7 @@ Surface getDist(vec3 p)
 
     }
 
-    if(SCENE_MODE >= MISSILE_SHOT_SCENE){
-        // vec3 leftMissileOffset = vec3(-0.6, -0.8, -3.5)*enemy_scale;
-        // vec3 rightMissileOffset = vec3( 0.6, -0.8, -3.5)*enemy_scale;
+    if(SCENE_MODE >= MISSILE_SHOT_SCENE && SCENE_MODE < END_SCENE){
 
         Surface ml1 = Missile(p, missileL_position, 0.2, missileL_scale, missileL_rotation);
         Surface mr1 = Missile(p, missileR_position, 0.2, missileR_scale, missileR_rotation);
@@ -1269,7 +1267,7 @@ Surface getDist(vec3 p)
     }
 
 
-    if(SCENE_MODE >= ENEMY_APPEAR_SCENE){
+    if(SCENE_MODE >= ENEMY_APPEAR_SCENE && SCENE_MODE < END_SCENE){
         Surface ENEMY_BOUND_SPHERE = Surface(sphereDist(p,enemy_position, 5*enemy_scale ), vec3(0,0,1), 1,1,1);
         if( ENEMY_BOUND_SPHERE.d  <= (BOUND_MARGIN)){
             Surface enemy = Enemy(p, enemy_position, enemy_rotation, enemy_scale);
@@ -1294,13 +1292,25 @@ Surface getDist(vec3 p)
             d = unionS(ENEMY_BOUND_SPHERE,d);
         }
     }
+
+    if(SCENE_MODE == SECOND_EXPLOSION_SCENE){
+        Surface explosion2 = Surface(sphereDist(p, enemy_position, explosion), vec3(1,0.5,0),1,0.5,1);
+        Surface explosion2_ring = Surface(torusDist(p-enemy_position, vec2(explosion*1.5, 0.5 )), vec3(1,0.5,0),1,0.2,1);
+        d = unionS(d, explosion2);
+        d = unionS(d, explosion2_ring);
+
+
+    }
+
+
+
 // opTransf(p-vec3(0,0,-1.7), rotX(90))
 //    Surface bullet = Bullet(p, vec3(65, 10, 95)+vec3(2,-0.3,-1.6),1,enemy_rotation);
 //    Surface bullet = Bullet(p, vec3(65, 10, 95)+opTransf(vec3(0,0,-1.7), rotX(90)),1,enemy_rotation);
 //    d = unionS(bullet,d);
    
 
-    if(SCENE_MODE >= ESCAPE_SCENE){
+    if(SCENE_MODE >= ESCAPE_SCENE && SCENE_MODE < END_SCENE){
         // xyz = position, w = radius
         vec4 field[5] = vec4[](
             vec4(5,  4, 20, 2.20),
